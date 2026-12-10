@@ -1,0 +1,8 @@
+P = 3  Q = 6  w0 = 3/4  b0 = 1/2  bQ = 1/2  varpi = 1/3  rise weight wR = 5/24   (c = 3/2)
+   2-adic references: 34 (file moments2_n22.jsonl);  3-adic references: 22 (files moment3_k14.jsonl,moment3_k16.jsonl,moment3_k17.jsonl)
+   3-adic references  p'_r (k0):  kappa_r <= 
+     0.5000(14): 0.000003  0.5500(14): 0.000090  0.5800(14): 0.000570  0.6000(16): 0.000930  0.6100(17): 0.001288  0.6200(17): 0.002455  0.6250(17): 0.003371  0.6300(17): 0.004609  0.6350(17): 0.006267  0.6400(17): 0.008464  0.6450(14): 0.020194  0.6500(17): 0.015036  0.6600(17): 0.025505  0.6700(16): 0.045609  0.6800(16): 0.066929  0.6900(14): 0.106208  0.7000(16): 0.123422  0.7200(14): 0.206648  0.7400(14): 0.285273  0.7600(14): 0.369855  0.7800(14): 0.458677  0.8000(14): 0.550680
+   floating optimum I = -0.003211736 at mu+ = 269/3200 (= 0.084062), mu- = 1193/9600 (= 0.124271);  certified with I = -803009/250000000
+   (E1') before the minimum: chi_b >= I - mu- v: verified on [0,1] with 66 intervals; smallest certified margin 4.407e-07 on [0.597656, 0.601562] (references 77/128 / 77/128)
+   (E1') after the minimum:  chi_a >= I + mu+ v: verified on [0,1] with 72 intervals; smallest certified margin 1.442e-07 on [0.667664, 0.667725] (references 5854679515581645/9007199254740992 / 21/32)
+   RESULT P = 3, Q = 6:  g = 1 + I/varpi >= 0.990363892   exponent <= 0.929751344782

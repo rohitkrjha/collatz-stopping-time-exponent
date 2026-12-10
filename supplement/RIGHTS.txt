@@ -1,0 +1,14 @@
+Copyright 2026 Rohit Kumar Jha.
+
+The manuscript, its LaTeX source, original documentation, and numerical
+tables and certificate records are licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0). See LICENSES/CC-BY-4.0.txt or
+https://creativecommons.org/licenses/by/4.0/.
+
+The original Python programs are licensed under the Apache License,
+Version 2.0. See LICENSES/Apache-2.0.txt or
+https://www.apache.org/licenses/LICENSE-2.0.
+
+The licenses apply to the specified materials, not as alternatives for the
+same files. Cited works and separately installed software dependencies retain
+their own rights and licenses.

@@ -1,0 +1,53 @@
+Counting integers with long Collatz stopping times — computational supplement
+Rohit Kumar Jha
+
+The code/ directory contains the supplied generators, data and example output.
+The two audit drivers at the top level are read-only. To install the tested
+dependencies in a Python 3.10+ virtual environment, run:
+    python -m pip install -r requirements.txt
+No network access is needed to run the checks after installation. See
+RIGHTS.txt and LICENSES/ for the terms applying to text, data and programs.
+
+Quick start, at the top of the extracted archive (do not use python -O):
+    python3 -B audit_data.py
+    python3 -B check_thresholds.py
+
+audit_data.py uses only the standard library. It enumerates the dyadic
+polynomial coefficients through depth 8 by pair counts, checks all 22 tables,
+and compares the raw second powers of the difference distribution with the
+four-word polynomial at depths 21 and 22 for all 33 nonuniform reference
+densities. It also checks the integer fibre identities and rational consistency
+of the 42 ternary records. It does not regenerate the 3^17 arrays.
+check_thresholds.py uses mpmath and compares unrounded intervals with rational
+cutoffs. Some historical console displays format interval endpoints to nearest
+after printing a comparison sign. Those printed digits are not directed
+rounding. Use the interval objects or the strict checks in check_thresholds.py.
+
+Analytic inequalities with the supplied finite data (run inside code/):
+    python3 -B constants.py 1 14
+    python3 -B convexity_cert.py 14
+    python3 -B theorem3_cert.py 22
+    python3 -B theorem4_cert.py 21/100 0 -5887/10000000 moment3_k14.jsonl moment3_k16.jsonl moment3_k17.jsonl
+    python3 -B theorem5_cert.py 3 6 moments2_n22.jsonl moment3_k14.jsonl,moment3_k16.jsonl,moment3_k17.jsonl
+
+The two additional floating-point cross-checks are not the certificates:
+    python3 -B crosscheck.py 17
+    python3 -B crosscheck_theorem5.py
+The latter recomputes the dyadic data independently but reads the former's
+illustrative ternary output from expected_output/crosscheck.txt.
+
+Raw regeneration: use Python 3.10 or later; NumPy, mpmath and gmpy2; a
+little-endian machine with standard IEEE 754 binary64 arithmetic. The main
+certificate replay above uses mpmath and, for Theorem 4, NumPy; it does not
+require gmpy2. The audit was
+run with mpmath 1.3.0; the floating cross-check used NumPy 2.2.6. The file
+regenerate.txt gives the exact parameters for each table. Run these commands
+in a NEW empty scratch directory using absolute paths to the scripts. The
+generators write/append files in their working directory. Do not append to
+the distributed JSONL files. Compare integer and rational fields rather than
+runtime fields. The largest raw computations need substantial memory; run
+them one at a time. The similarly named moment3_cert_lean.py is a low-memory
+Python implementation, not a Lean proof.
+
+All checks are finite. The analytic step using Evertse's finiteness theorem
+is not a computation. SHA256SUMS covers the other files in this archive.

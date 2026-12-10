@@ -1,0 +1,79 @@
+Run in an empty scratch directory; set code_dir to the absolute path
+of the extracted code directory first. These commands write files.
+
+python3 -B "$code_dir/counts.py" G 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+python3 -B "$code_dir/moments2_cert.py" 22 69 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 66 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 67 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 68 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 71 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 72 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 70 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 73 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 75 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 74 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 76 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 77 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 78 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 81 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 79 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 80 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 82 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 85 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 83 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 84 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 86 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 87 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 88 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 89 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 90 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 91 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 92 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 93 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 95 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 96 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 94 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 100 7 7
+python3 -B "$code_dir/moments2_cert.py" 22 104 7 7
+python3 -B "$code_dir/moment3_cert.py" 14 0.62 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.64 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.63 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.61 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.635 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.625 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.65 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.6 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.66 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.645 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.67 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.68 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.58 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.69 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.7 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.55 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.72 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.74 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.76 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.78 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.8 70
+python3 -B "$code_dir/moment3_cert.py" 14 0.5 70
+python3 -B "$code_dir/moment3_cert.py" 16 0.62 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.63 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.64 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.635 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.625 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.61 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.6 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.65 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.66 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.67 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.68 60
+python3 -B "$code_dir/moment3_cert.py" 16 0.7 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.63 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.64 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.62 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.635 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.65 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.625 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.61 60
+python3 -B "$code_dir/moment3_cert_lean.py" 17 0.66 60

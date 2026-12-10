@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these computational materials."
+type: software
+title: "Counting integers with long Collatz stopping times — computational supplement"
+authors:
+  - family-names: Jha
+    given-names: Rohit Kumar
+version: "1.0"
+date-released: 2026-12-10
+repository-code: "https://github.com/rohitkrjha/collatz-stopping-time-exponent"
+url: "https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Jha
+      given-names: Rohit Kumar
+  title: "Counting integers with long Collatz stopping times"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0"

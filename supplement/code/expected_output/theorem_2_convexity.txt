@@ -1,0 +1,6 @@
+s=14: deg Q = 56; Q(0)=Q(1)=2^s, Q(1/2)=1 exact OK
+   Q(5/8) = 1.0100753  Q(2/3) = 1.0372796  Q(3/5) = 1.0038726  Q(2/5) = 1.0040070  Q(3/4) = 1.3547785
+   E_s: degree 111, E(0)=E(1)=4s*4^s, E(1/2)=4s; Sturm chain length 112, gcd degree 0; distinct real roots in (0,1]: 0;  in (1/2,3/4]: 0;  in (2/5,4/5]: 0   [1.3s]
+   Taylor-bound certificate: E_s > 0 on [0,1] with 57 intervals (min certified bound/value 0.00841)   [3.1s]
+   Taylor-bound certificate: E_s > 0 on [2/5,4/5] with 4 intervals (min certified bound/value 0.0613)   [3.2s]
+   Taylor-bound certificate: E_s > 0 on [1/2,3/4] with 1 intervals (min certified bound/value 0.828)   [3.2s]
