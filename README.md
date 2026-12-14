@@ -1,28 +1,32 @@
 # Counting integers with long Collatz stopping times
 
-Rohit Kumar Jha · Preprint and computational supplement · Version 1.0
+Rohit Kumar Jha · Version 2.0 · 14 December 2026
 
-[Read the paper (PDF)](release/collatz-stopping-times-v1.0.pdf) · [LaTeX source](paper/stopping-times.tex) · [Download the versioned release](https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0)
+[Paper (PDF)](release/collatz-stopping-times-v2.0.pdf) · [LaTeX](paper/stopping-times.tex) · [Computational supplement](supplement-v2/) · [Release files](https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v2.0)
 
-For the shortcut Collatz map, a step sends an even integer to half its value and an odd integer `y` to `(3y + 1)/2`. Among positive starting integers up to `x`, at most `O(x^0.92976)` have not fallen strictly below their own starting value after `⌊(3/2) log₂ x⌋` steps. The bound applies in particular to integers whose orbits never drop below their starting value. Its implied constant is ineffective. This is a first-descent estimate, not an estimate of the time to reach 1.
+For the shortcut Collatz map, an even input is halved and an odd input y is sent to (3y + 1)/2. In **any interval of m consecutive positive integers**, count starts that have not fallen strictly below half their initial value by the indicated deadline.
 
-## Reproducing the computation
+| Deadline in shortcut steps | Upper bound on the count |
+| --- | --- |
+| ⌊1.5 log₂ m⌋ | O(m<sup>0.9288</sup>) |
+| ⌊1.91 log₂ m⌋ | O(m<sup>0.9229</sup>) |
 
-The [computational supplement](supplement/SUPPLEMENT.txt) contains the programs, exact input tables, expected outputs, and instructions for regenerating the data. From `supplement/`, the two short checks are:
+The estimates include failure to descend below the initial value and apply also to targets η(m)y with 0 < η ≤ 1 and log(1/η) = o(log m). Any one integer trajectory visits at most O(m<sup>0.923</sup>) distinct points of the interval. The constants are ineffective. These are counting estimates, not a resolution of the Collatz conjecture.
 
-```sh
-python3 -B audit_data.py
-python3 -B check_thresholds.py
-```
+## Reproduction
 
-The first uses the Python standard library; the second needs `mpmath`. The supplement also gives the commands for the theorem certificates, package versions, memory requirements for the larger computations, and the distinction between certificate replay and raw regeneration. The [release checksums](release/SHA256SUMS.txt) cover the PDF and both archives.
+From [supplement-v2/](supplement-v2/README.md), run `python3 -I -B check.py` to check the numerical inequalities from the four supplied certificates. The separate, more expensive regeneration and the independent small-case tests are documented there. The [checksums](release/SHA256SUMS-v2.0.txt) cover the PDF and both version 2.0 archives.
 
-## Declaration of AI use
+To typeset the preprint, run `pdflatex stopping-times.tex` three times in `paper/` with a current TeX Live installation.
 
-The author used AI tools to carry out computations and draft the manuscript. The author subsequently verified the proofs and computational results, reviewed the final text in full, and takes full responsibility for its contents.
+## Earlier version
 
-## Citation and licenses
+[Version 1.0 on Zenodo](https://doi.org/10.5281/zenodo.25041963) · [GitHub v1.0](https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0) · [Original supplement](supplement/)
 
-Rohit Kumar Jha, *Counting integers with long Collatz stopping times*, version 1.0 (2026). See [CITATION.cff](CITATION.cff).
+The first version bounded first-descent failures up to x by O(x<sup>0.92976</sup>) at the shorter deadline. Version 2.0 replaces the sequence of intermediate bounds with a common argument for both deadlines. The DOI above identifies **version 1.0 only**.
 
-The manuscript, documentation and numerical tables are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The original Python programs are [Apache 2.0](LICENSES/Apache-2.0.txt). See [LICENSE](LICENSE) for the scope of each license.
+## Authorship and licensing
+
+Fable and OpenAI Codex assisted with the development of the arguments, implementation and testing of the computations, and preparation of the manuscript. The author is responsible for the mathematical claims, code and text.
+
+The manuscript, documentation and numerical tables are [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original Python programs are [Apache 2.0](LICENSES/Apache-2.0.txt). See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).

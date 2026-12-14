@@ -1,932 +1,916 @@
 \documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[letterpaper,hmargin=1in,vmargin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[letterpaper,hmargin=0.92in,vmargin=0.93in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\e}{\mathrm{e}}
-\newcommand{\Sf}{\operatorname{Sf}}
-\newcommand{\ND}{\mathrm{ND}}
-\DeclareMathOperator{\dip}{dip}
-
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ht}{\operatorname H}
+\newcommand{\ex}{\operatorname{e}}
+\hypersetup{pdftitle={Counting integers with long Collatz stopping times},pdfauthor={Rohit Kumar Jha}}
 \title[Long Collatz stopping times]{Counting integers with long Collatz stopping times}
 \author{Rohit Kumar Jha}
 \address{Bengaluru, India}
 \email{rkjha.iitk@gmail.com}
 \subjclass[2020]{Primary 11B83; Secondary 11D61, 11Y16}
-\keywords{Collatz iteration, stopping time, parity words, exponential sums, additive energy}
-\date{December 10, 2026}
-\hypersetup{pdftitle={Counting integers with long Collatz stopping times},pdfauthor={Rohit Kumar Jha},
- pdfkeywords={Collatz iteration, stopping time, parity words, exponential sums, additive energy}}
-
+\keywords{Collatz iteration, stopping times, parity words, exponential sums, additive energy}
+\date{December 14, 2026}
 \begin{document}
 \begin{abstract}
-For the map $T(y)=y/2$ on even integers and $T(y)=(3y+1)/2$ on odd integers,
-let $\sigma(y)$ be the first positive time at which an iterate is strictly less
-than $y$, or infinity if there is no such time. Among the positive integers
-$y\le x$, at most $O(x^{0.92976})$ have $\sigma(y)>\tfrac32\log_2 x$.
-The same bound therefore holds for the set with infinite stopping time.
-The classical parity count gives exponent $0.9499555\ldots$ at a horizon of
-$\log_2 x$. We count longer parity words whose starting residues lie in a
-short interval. A Fej\'er kernel converts the interval restriction into
-exponential sums; collision estimates modulo powers of two and three control
-their moments. An $S$-unit estimate separates the frequencies of distinct
-blocks. Fourth moments alone give exponent $0.94076$ at $\tfrac43\log_2 x$;
-the bound at $\tfrac32\log_2 x$ uses certified finite moment calculations.
-The implied constants are ineffective.
+Let \(T\) be the Collatz map that sends an even integer \(y\) to \(y/2\)
+and an odd integer to \((3y+1)/2\). In any interval of \(m\) consecutive
+positive integers, at most \(O(m^{0.9288})\) starting values \(y\) satisfy
+\(T^j(y)\ge y/2\) for all \(1\le j\le\lfloor1.5\log_2 m\rfloor\).
+With \(1.91\) in place of \(1.5\), the bound is \(O(m^{0.9229})\).
+Both estimates hold uniformly in the position of the interval, and the
+factor \(1/2\) can be replaced by any positive function of \(m\) that
+tends to zero more slowly than every negative power of \(m\).
+In particular, the second estimate bounds the number of starts that
+never fall strictly below their initial value. We also prove that any
+one integer trajectory visits at most \(O(m^{0.923})\) distinct points
+in such an interval. The proof uses an entropy inequality for projections
+of the resonant frequencies of parity blocks. Interpolating binary and
+ternary collision moments gives the shorter deadline; varying the block
+parameters and the length of the parity word gives the longer one.
+Four finite moment bounds are certified by integer arithmetic. The
+implied constants are ineffective.
 \end{abstract}
 \maketitle
 
+
 \section{Introduction}
-
-Write $\theta=\log_23$, $\beta=1/\theta=0.63092975\ldots$, and $H(p)=-p\log_2p-(1-p)\log_2(1-p)$, so that
-$H(\beta)=0.9499555\ldots$. For an integer $y$ let $\sigma(y)$ be the stopping time defined above
-($\sigma(y)=\infty$ if no iterate is smaller than $y$). The Collatz conjecture implies that $\sigma(y)<\infty$
-for every $y\ge2$. Here $\sigma(1)=\infty$. This is a first-descent time,
-not the total stopping time to reach $1$.
-
-By the work of Terras \cite{Terras} and Everett \cite{Everett}, the first $n$ parity digits of the orbit of
-$y$ depend only on $y \bmod 2^n$ and every digit pattern occurs for exactly one residue. If $T^j(y)\ge y$ for
-all $j\le n$ and $y$ is not very small, the number $A_j$ of odd steps among the first $j$ must satisfy
-$3^{A_j}>2^j$ for all $j\le n$; there are at most $2^{H(\beta)n}$ such patterns. This gives
-\begin{equation}\label{classical}
- \#\{y\le x:\ \sigma(y)=\infty\}\ \ll\ x^{H(\beta)},
-\end{equation}
-as in Lagarias \cite[Theorem~F]{Lagarias}.
-
-The argument for \eqref{classical} stops at $n=\log_2x$ steps because beyond that point the residue of $y$
-modulo $2^L$, $L>n$, is no longer free: one must count the admissible residues modulo $2^L$ that lie in the
-short interval $[0,2^n)$. We do this first for $L\le\tfrac43 n$ and then,
-using several blocks together, for $L\le\tfrac32 n$.
-
-Nashida \cite[Corollary~1.3]{Nashida} gives the explicit exponent
-$H(\beta)-5.84\cdot10^{-11}$ for infinite stopping time, using a bound
-for $2$-adic logarithms. Weaver and Wren \cite[Theorem~1]{WWmoment} bound
-the number of starts in any interval of $m$ positive integers that fail to
-fall below \emph{half} their starting value by time $k+\lfloor k/10\rfloor$,
-$k=\lceil\log_2 m\rceil$, by $O(m^{H(\beta)-1/251})$. In particular that
-bound applies to the infinite first-descent set. Their finite-time result has
-a shorter horizon and a lower target. Here we keep the target at the starting
-value and obtain a smaller explicit exponent for the infinite set. Their
-separate equidistribution result \cite{WWpath} gives relative counts at
-sublinear delays beyond the source bit length; here the excess length is
-proportional to the bit length and the estimate is one-sided.
+For the shortcut Collatz map
+\[
+ T(y)=\begin{cases} y/2,&y\text{ even},\\ (3y+1)/2,&y\text{ odd},\end{cases}
+\]
+put \(\sigma_\eta(y)=\inf\{j\ge1:T^j(y)<\eta y\}\) for \(y>0\),
+with \(\inf\varnothing=\infty\). Thus \(\sigma_1\) is the first
+descent time, whereas \(\sigma_{1/2}\) measures the time to fall
+strictly below half the initial value. Neither counts the steps to
+reach \(1\). Throughout the paper \(\log=\log_2\),
+\(\theta=\log 3\) and \(\beta=1/\theta\).
 
 \begin{theorem}\label{main}
-Let $g_1=0.97756284\ldots$ be the constant of Section~\ref{constants}. For every $\varepsilon>0$ there is
-$C_\varepsilon$ such that for all $x\ge2$ and all $1\le c\le\frac43$
-\[ \#\{1\le y\le x:\ \sigma(y)>c\log_2x\}\ \le\ C_\varepsilon\,x^{\gamma(c)+\varepsilon},\qquad
- \gamma(c)=H(\beta)-(c-1)\bigl(g_1-H(\beta)\bigr). \]
-In particular $\#\{y\le x:\sigma(y)=\infty\}\le C_\varepsilon x^{\gamma_1+\varepsilon}$ with
-$\gamma_1=(4H(\beta)-g_1)/3=0.940753\ldots$
-\end{theorem}
-
-\begin{theorem}\label{refined}
-Theorem~\ref{main} holds with $g_1$ replaced by $g=0.98541868\ldots$; in particular
-\[\#\{y\le x:\sigma(y)=\infty\}\ \ll_\varepsilon\ x^{0.9381345+\varepsilon}.\]
-\end{theorem}
-
-\begin{theorem}\label{top}
-Theorem~\ref{main} holds with $g_1$ replaced by $g=0.98732615\ldots$; in particular
-$\#\{y\le x:\sigma(y)=\infty\}\ll_\varepsilon x^{0.9374987+\varepsilon}$.
-\end{theorem}
-
-\begin{theorem}\label{hybridthm}
-Theorem~\ref{main} holds with $g_1$ replaced by $g=0.99763884\ldots$; in particular
-\[\#\{y\le x:\sigma(y)=\infty\}\ \ll_\varepsilon\ x^{0.9340611+\varepsilon}.\]
-\end{theorem}
-
-\begin{theorem}\label{threehalves}
-For every $\varepsilon>0$ there is $C_\varepsilon$ such that for all $x\ge2$ and all $1\le c\le\frac32$
-\[ \#\{1\le y\le x:\ \sigma(y)>c\log_2x\}\ \le\ C_\varepsilon\,x^{H(\beta)-(c-1)(g-H(\beta))+\varepsilon},\qquad g=0.990363892. \]
-At $c=3/2$ the exponent before $\varepsilon$ is
-$\alpha=(3H(\beta)-g)/2<0.929751345$. In particular,
-$\#\{1\le y\le x:\sigma(y)=\infty\}\ll_\varepsilon x^{\alpha+\varepsilon}$.
-\end{theorem}
-
-Theorem~\ref{main} is proved in full below without any computation beyond the evaluation of a few constants.
-Theorems~\ref{refined}--\ref{hybridthm} use the same counting argument with sharper bounds for the number of
-collisions of parity words (Sections~\ref{refine}--\ref{threeadic}); each relies on exact or rigorously
-certified computations with explicit finite distributions, which are described where they are used.
-Theorem~\ref{top} uses the primitive Fourier frequencies of the $2$-adic
-collision distribution; Theorem~\ref{hybridthm} also uses the $3$-adic structure of $M(w)$.
-Theorem~\ref{threehalves} uses the first $\frac32\log_2x$ steps of the orbit; it requires several blocks to be
-free of frequency relations simultaneously, and for this the $S$-unit theorem with four terms
-(Section~\ref{several}).
-
-\subsection*{Diophantine input} We use the following consequence of Evertse's theorem.
-
-\medskip\noindent\textbf{(S3)} \emph{For a non-zero integer $n$ let $\Sf(n)$ be its largest divisor prime to
-$6$. For every $\varepsilon\in(0,1)$ there are only finitely many triples of non-zero integers $(x_0,x_1,x_2)$
-with $x_0+x_1+x_2=0$, $\gcd(x_0,x_1,x_2)=1$ and
-$\Sf(x_0)\Sf(x_1)\Sf(x_2)\le \max_i|x_i|^{1-\varepsilon}$.}
-
-\medskip
-More generally, for $k\ge3$ let \textbf{(S$k$)} be the same statement for $k$-tuples $(x_0,\dots,x_{k-1})$ of
-non-zero integers with sum zero, greatest common divisor $1$ and no vanishing proper non-empty subsum, and let
-$H_0^{(k)}(\varepsilon)\ge1$ be the largest value of $\max_i|x_i|$ over the exceptional tuples with at most $k$
-terms, adjoining height $1$ ($H_0=H_0^{(3)}$). Theorems~\ref{main}--\ref{hybridthm} use (S3) only; Theorem~\ref{threehalves} uses (S4).
-
-(S$k$) is the case $n=k-1$, $S_0=\{2,3\}$, $c=1$, $d=1-\varepsilon$ of Corollary~1 of Evertse \cite{Evertse}; for
-$k\ge4$ its proof rests on the $p$-adic Subspace theorem. For
-three terms it is a direct consequence of Roth's theorem with the places $\infty,2,3$ (Ridout \cite{Ridout},
-Lang \cite{Lang}); see the Appendix. Let $H_0(\varepsilon)\ge1$ be the largest value of $\max_i|x_i|$ over the
-exceptional triples, with $1$ adjoined to the set of heights. The finiteness
-theorem used here does not supply an effective value of $H_0(\varepsilon)$;
-our implied constants inherit this limitation.
-
-\subsection*{Counting strategy} Fix the number of odd steps in each of a
-sequence of cells. The exponential sum for that profile factors into block
-sums. A rise from the minimum of a block enlarges its frequency range.
-The $2$-adic estimate controls collisions from the beginning of a block,
-whereas the $3$-adic estimate works backwards from its end. Splitting at the
-minimum makes the two savings complementary. The proof counts starts;
-it does not assert descent for a specified integer. Minimum-orbit density
-results of Korec \cite{Korec} and Tao \cite{Tao} concern a different statistic.
-
-\subsection*{Notation} $\e(t)=e^{2\pi it}$; $\|t\|$ is the distance from $t$ to $\Z$. Words are over
-$\{0,1\}$, with letters indexed from $0$; $|w|$ is the number of ones of $w$. $W(\lambda,k)$ is the set of
-words of length $\lambda$ with $k$ ones. $D(p\|\beta)=p\log_2\frac p\beta+(1-p)\log_2\frac{1-p}{1-\beta}$,
-with $0\log 0=0$. In $\e(\xi z/q)$ for a prime power $q$ and a $p$-adic
-integer $z$ at its base prime, $z$ denotes any integer representative modulo $q$.
-
-\section{Parity words and residues}
-
-For a word $w$ of length $\lambda$ with ones at positions $t_1<\dots<t_k$ put
-\[ M(w)=\sum_{i=1}^k3^{k-i}2^{t_i},\qquad y(w)\in[0,2^\lambda),\quad y(w)\equiv-3^{-k}M(w)\pmod{2^\lambda}. \]
-Let $A_j(w)$ be the number of ones among the first $j$ letters and $h_w(j)=\theta A_j(w)-j$ the \emph{height}.
-Let $\ND_L$ be the set of words of length $L$ with $h_w(j)>0$ for $1\le j\le L$. A word of $\ND_L$ has more
-than $\beta L$ ones, so $|\ND_L|\le\sum_{k\ge\beta L}\binom Lk\le2^{H(\beta)L}$.
-
-\begin{lemma}\label{terras}
-Let $y\in\Z$ and let $w$ be its parity word of length $\lambda$ ($w_j\equiv T^j(y)\bmod 2$), $k=|w|$.
-\begin{itemize}
-\item[(a)] $T^\lambda(y)=(3^ky+M(w))/2^\lambda$.
-\item[(b)] $w\mapsto y(w)$ is a bijection $\{0,1\}^\lambda\to\Z/2^\lambda$, and the parity word of $y$ is the
-unique $w$ with $y(w)\equiv y\pmod{2^\lambda}$.
-\item[(c)] If $u$ is the prefix of $w$ of length $s$, then $y(w)\equiv y(u)\pmod{2^s}$.
-\item[(d)] For a word $u$ of length $s$: $y(u1)\equiv y(u0)+2^s\pmod{2^{s+1}}$.
-\end{itemize}
-\end{lemma}
-\begin{proof}
-(a) By induction, using $M(u0)=M(u)$ and $M(u1)=3M(u)+2^s$ for a word $u$ of length $s$. (d) With $k=|u|$,
-$y(u1)\equiv-3^{-k-1}(3M(u)+2^s)\equiv y(u0)-3^{-k-1}2^s\equiv y(u0)+2^s \pmod{2^{s+1}}$ since $3^{-k-1}$ is odd.
-(c) follows from Lemma~\ref{segments}(a). (b) By (a), $3^ky+M(w)\equiv0\pmod{2^\lambda}$. If two words first
-differ at position $s$, their $y$-values differ modulo $2^{s+1}$ by (c),(d); so the map is injective.
-\end{proof}
-
-\begin{lemma}\label{segments}
-(a) $M(w'w'')=3^{|w''|}M(w')+2^{\lambda'}M(w'')$, where $\lambda'$ is the length of $w'$.
-(b) Let $w=w_1\cdots w_r$ have length $L$, let segment $c$ start at position $s_c$, and let $J_c$ be the number
-of ones of $w$ up to the end of segment $c$. Put $C(J,\eta)=(3^{-J}\bmod 2^\eta)/2^\eta$. Then for $\xi\in\Z$
-\[ \e\bigl(\xi y(w)/2^L\bigr)=\prod_c\e\bigl(-\xi M(w_c)\,C(J_c,L-s_c)\bigr). \]
-(c) If $\mathcal W=W_1\times\dots\times W_r$ and the weight is constant on each $W_c$, put
-$F_c(t)=\sum_{u\in W_c}\e(-tM(u))$. Then
+Let \(I\) be any interval of \(m\ge2\) consecutive integers and let
+\(0<\eta=\eta(m)\le1\) satisfy \(\log(1/\eta)=o(\log m)\).
+For each of the two pairs
 \[
- \sum_{w\in\mathcal W}\e(\xi y(w)/2^L)=\prod_c F_c(\xi C(J_c,L-s_c)).
+             (a,c)=(1.5,0.9288),\qquad (1.91,0.9229)
+\]
+we have, uniformly in \(I\),
+\[
+ \#\{y\in I:y>0,\ \sigma_\eta(y)>\lfloor a\log m\rfloor\}
+       \ll_{\eta} m^c .
+\]
+In particular \(\#\{y\in I:y>0,\ \sigma_1(y)=\infty\}\ll m^{0.9229}\).
+\end{theorem}
+
+The first \(k\) parity bits are in bijection with the residues
+modulo \(2^k\) \cite{terras,everett}. At \(k\) near \(\log m\), this
+leads to the classical exponent
+\(H(\beta)=0.9499555\ldots\), where
+\(H(p)=-p\log p-(1-p)\log(1-p)\); see
+\cite[Theorem~F]{lagarias} for the infinite stopping set.
+For longer words the interval samples only a short arc of the residue
+circle. The question is how many of the words with enough odd steps
+can have residues on that arc.
+
+Nashida \cite{nashida} obtained a strict improvement on the classical
+exponent for the infinite stopping set. Weaver and Wren
+\cite[Theorem~1]{ww} obtained \(H(\beta)-1/251\) for failure to halve
+on an arbitrary positive interval by \(k+\lfloor k/10\rfloor\) steps,
+\(k=\lceil\log m\rceil\). Their deadline is earlier than either one
+here. The first version of this paper \cite{jha} gave \(0.92976\) for
+first descent up to \(x\) at time \(\lfloor1.5\log x\rfloor\).
+The first pair in Theorem~\ref{main} improves the exponent at that same
+deadline, allows a lower target and removes the restriction on the
+position of the interval. The second pair gives a further saving when
+more steps are allowed.
+
+We also bound the number of distinct values in a single trajectory.
+Writing \(J_t(y)\) for the number of odd inputs in the first \(t\)
+steps, we obtain
+\[
+ \#\{(T^t(y),J_t(y)):y\in I\}\ll m^{0.923}
+ \qquad(t\ge16\lceil\log m\rceil).
+\]
+This implies the same bound for the number of distinct points of
+any one integer orbit in \(I\) (Theorem~\ref{image}). We give a
+finite-time estimate for avoidance of a fixed barrier in
+Proposition~\ref{fixed}.
+
+\subsection{Method}
+We divide a parity word into adjacent pairs of blocks and alternate
+the two halves between two exponential sums. This creates room for
+separating frequencies wider than one block. Evertse's theorem on sums
+of \(S\)-units \cite{ev} gives the separation needed for any bounded
+number of blocks. This is the source of ineffectivity.
+
+The key choice is how much of each block's frequency range to charge
+against the excess of the word length over \(\lceil\log m\rceil\).
+Lemma~\ref{project} allows a different real moment order for each
+block. For the shorter deadline, interpolation makes the charge
+exactly one third of a bit per parity bit, up to rounding.
+For the longer deadline, we vary the charge with the odd-step density
+and stop the word when the accumulated cost reaches the required
+threshold. In both cases a common affine bound on the logarithm of the
+count makes the remaining dependence on the densities telescope to a
+single constraint on the total number of odd steps.
+
+\section{Words, frequencies and separation}
+
+For a binary word \(w\) of length \(\ell\) and weight \(k\)
+with ones at \(0\le t_1<\cdots<t_k<\ell\), set
+\[
+ M(w)=\sum_{i=1}^k 3^{k-i}2^{t_i},\qquad
+ Y(w)=-3^{-k}M(w)\quad\text{in }\Z_2 .
+\]
+The word of parity bits of \(y\) satisfies
+\(2^\ell T^\ell(y)=3^ky+M(w)\), by induction.
+Here \(\Z_q\) denotes the ring of \(q\)-adic integers for a prime \(q\);
+in a character of denominator \(q^s\) we always use reduction modulo
+\(q^s\). The map \(w\mapsto Y(w)\bmod 2^\ell\) is bijective since
+the two extensions at bit \(i\) differ by \(2^i\bmod 2^{i+1}\).
+For concatenation,
+\[
+ M(uv)=3^{|v|}M(u)+2^{\ell(u)}M(v),\qquad
+ Y(uv)=Y(u)+2^{\ell(u)}3^{-|u|}Y(v),
+\]
+where bars denote weight.
+
+Take \(n=\lceil\log m\rceil\), \(L>n\), \(\kappa=L-n\),
+\(N=2^\kappa\) and \(\ex(t)=\exp(2\pi\mathrm{i}t)\).
+For a class of length-\(L\) words given by a product of block sets
+of fixed individual weights, index every block by \(i\), with
+start \(s_i\) and cumulative weight through its end \(J_i\). Define
+\[
+ C_i=\frac{3^{-J_i}\bmod 2^{L-s_i}}{2^{L-s_i}},\qquad
+ F_i(t)=\sum_{w\text{ in block }i}\ex(-M(w)t).
+\]
+Thus \(\sum_w\ex(\xi Y(w)/2^L)=\prod_i F_i(\xi C_i)\)
+for integer \(\xi\), by concatenation. For fixed block weights all
+coefficients \(C_i\) are independent of the individual words chosen.
+The number of starts in
+our interval with such words is at most
+\begin{equation}\label{fejer}
+          \frac{\pi^2}{4N}\sum_{|\xi|<N}\prod_i|F_i(\xi C_i)|.
+\end{equation}
+Indeed the interval, centered and divided by \(2^L\), lies in
+\([-1/(2N),1/(2N)]\). The Fej\'er kernel
+\(\sin^2(\pi Nt)/(N\sin^2(\pi t))\) is nonnegative, at least
+\(4N/\pi^2\) on this interval, and has Fourier coefficients
+at most one supported on \(|\xi|<N\). Each residue has at most
+one representative in the interval.
+
+We will use the following variant of the separation estimate of
+\cite{jha}, allowing widths \(w_i\) that exceed the block length.
+Write \(\|\,\cdot\,\|\) for distance to the nearest integer.
+
+\begin{lemma}\label{corner}
+Select at most \(r\) blocks in increasing order of start, relabelled
+\(1,\ldots,l\). Suppose integer widths \(w_i\ge1\) satisfy
+\(s_i+w_i\le s_{i+1}\) for consecutive selected blocks and
+\(s_l+w_l\le L\). Assume
+\[
+      \sum_{i=1}^l 2^{s_i+w_i-s_1}3^{-J_i}<1 .
+\]
+For any \(\delta>0\) and all sufficiently large \(L\) depending
+only on \(r,\delta\), if the integers \(z_i\) satisfy \(0<|z_i|<2^{w_i}\), then
+\[
+    \left\|\sum_i z_i C_i\right\|
+        \ge 2^{-\sum_i w_i-\delta L}.
 \]
 \end{lemma}
 \begin{proof}
-(a) is read off from the definition; iterating gives $M(w)=\sum_c3^{|w|-J_c}2^{s_c}M(w_c)$, and (b) follows on
-multiplying by $-3^{-|w|}\xi/2^L$. In (c) the constants do not depend on the word.
+Put \(b=L-s_1\), \(Q=\sum_i z_i 2^{s_i-s_1}3^{J_l-J_i}\),
+and let \(\nu\) be the least absolute residue of \(Q3^{-J_l}\)
+modulo \(2^b\). Write
+\[
+  \sum_i z_i2^{s_i-s_1}3^{J_l-J_i}-\nu3^{J_l}-v2^b=0.
+\]
+The first \(l\) terms have distinct 2-adic valuations below \(b\).
+Thus \(\nu\ne0\) and no nonempty sum of those \(l\) terms is zero.
+If a subset of them, beginning at \(j\), sums to \(\nu3^{J_l}\),
+then \(\nu\) is a multiple of \(2^{s_j-s_1}\) and
+\[
+  0<|\nu|/2^{s_j-s_1}\le\sum_{i\ge j}2^{s_i+w_i-s_j}3^{-J_i}<1.
+\]
+This also rules out \(v=0\). Taking complements now excludes all
+proper nonempty vanishing subsums. Moreover \(|Q|<3^{J_l}\),
+so \(|v|\le 3^{J_l}\) for \(b\ge1\).
+
+For an integer \(x\ne0\) let \([x]=|x|\,|x|_2\,|x|_3\).
+By \cite[Corollary 1]{ev}, for primitive nondegenerate zero sums
+of at most \(r+2\) integers \(x_j\),
+\(\prod [x_j]>(\max|x_j|)^{1-\alpha}\) outside a finite set,
+for any fixed \(0<\alpha<1\). In the notation of that corollary
+take \(S_0=\{2,3\}\), \(c=1\), \(d=1-\alpha\), and take the union
+of the exceptional sets over the finitely many possible tuple lengths.
+Divide our tuple by its gcd \(G=2^A3^B t\), \((t,6)=1\).
+Since \(2^A\mid\nu,\ 3^B\mid v\), the product of the reduced
+parts is at most
+\[
+ \left(\prod_i |z_i|/t^l\right)\frac{|\nu v|}{2^A3^B t^2}.
+\]
+The maximum is at least \(|v|2^b/G\). Hence in the nonexceptional
+case, since \(G^\alpha t^{l+1}\ge1\),
+\[
+ |\nu|\prod_i|z_i|>G^\alpha t^{l+1}2^{b(1-\alpha)} |v|^{-\alpha}
+ \ge 2^{b(1-\alpha)-\theta L\alpha}.
+\]
+Take \(\alpha<\delta/(1+\theta)\) and divide by \(2^b\).
+In the exceptional case the reduced coordinates are bounded by
+a fixed constant \(H_0\). The first reduced coordinate has 2-adic valuation
+\(v_2(z_1)-A\ge0\), and the last one has valuation
+\(b+v_2(v)-A\ge b-A\). Thus \(2^{b-A}\le H_0\), and
+\(|\nu|/2^b\ge 2^{A-b}\ge1/H_0\). This suffices for large \(L\).
 \end{proof}
 
-\begin{lemma}\label{size}
-For a word $w$ with $k\ge1$ ones let $\dip(w)=\max_i\bigl(t_i-(i-1)\theta\bigr)$. Then
-$3^{k-1}2^{\dip(w)}\le M(w)\le k\,3^{k-1}2^{\dip(w)}$.
-\end{lemma}
-\begin{proof} $M(w)=3^{k-1}\sum_i2^{t_i-(i-1)\theta}$. \end{proof}
+\section{Projection and moments of differences}
 
-\begin{lemma}[Fej\'er]\label{fejer}
-Let $\mathcal Y$ be a set of residues modulo $2^L$, $0\le\kappa\le L$, $N=2^\kappa$, $n=L-\kappa$,
-$S(\xi)=\sum_{y\in\mathcal Y}\e(\xi y/2^L)$. Then
-$\#\bigl(\mathcal Y\cap[0,2^n)\bigr)\le\frac{\pi^2}{4}2^{-\kappa}\sum_{|\xi|<N}|S(\xi)|$.
-\end{lemma}
-\begin{proof}
-$F_N(u)=\sum_{|\xi|<N}(1-|\xi|/N)\e(\xi u/2^L)=\sin^2(\pi Nu/2^L)/(N\sin^2(\pi u/2^L))\ge0$, and
-$F_N(u)\ge4N/\pi^2$ for $|u|\le2^{n-1}$. Every $y\in[0,2^n)$ has $|y-2^{n-1}|\le2^{n-1}$, so the count is at
-most $\frac{\pi^2}{4N}\sum_{y\in\mathcal Y}F_N(y-2^{n-1})$.
-\end{proof}
+Let
+\[
+ r_i(z)=\#\{(w,w')\text{ in block }i:M(w)-M(w')=z\},
+ \qquad E_P(i)=\sum_z r_i(z)^P .
+\]
+For a group \(G\) of selected blocks, put
+\(\mathcal R_G=\{z:\|\sum_{i\in G} z_i C_i\|\le1/(2N)\}\).
+Then
+\begin{equation}\label{smooth}
+  \frac1N\sum_{|\xi|<N}\prod_{i\in G}|F_i(\xi C_i)|^2
+      \ll\sum_{z\in\mathcal R_G}\prod_{i\in G}r_i(z_i).
+\end{equation}
+Indeed the periodic triangular function
+\((1-2N\|x\|)_+\) has nonnegative Fourier coefficients
+\((2N)^{-1}(\sin(\pi\xi/(2N))/(\pi\xi/(2N)))^2\),
+bounded below by \(2/(\pi^2N)\) on the indicated frequencies.
+Expand the squares to obtain \eqref{smooth}.
 
-\section{The corner constants}
-
-\begin{lemma}\label{corner}
-Let $\varepsilon\in(0,1)$, $J,\eta\ge0$, and let $q$ be an integer with $2^\eta\nmid q$ and $0<|q|<3^J$. Then
-\[ \|q\,C(J,\eta)\|\ \ge\ \min\Bigl(\frac1{H_0(\varepsilon)},\ \frac{2^{-1-\varepsilon(\eta+\theta J)}}{|q|}\Bigr). \]
-\end{lemma}
-\begin{proof}
-Let $\nu$ be the least absolute residue of $q3^{-J}$ modulo $2^\eta$; then $\|qC(J,\eta)\|=|\nu|/2^\eta$ and
-$s=(q-\nu3^J)/2^\eta$ is an integer, so
-\[ q+(-\nu3^J)+(-s2^\eta)=0. \]
-Here $\nu\ne0$ because $2^\eta\nmid q$, and $s\ne0$ because $|q|<3^J$. Three non-zero terms with sum zero have
-no vanishing proper subsum. Let $G=2^a3^bt$, $\gcd(t,6)=1$, be the gcd of the three terms. Then
-$2^a\mid\nu$, $3^b\mid s$, and $t$ divides $q,\nu,s$; hence the terms divided by $G$ have $\Sf$-parts at most
-$|q|/(2^a3^bt)$, $|\nu|/(2^at)$, $|s|/(3^bt)$, and their maximum is at least $|s|2^\eta/(2^a3^bt)$.
-
-If the reduced triple is not exceptional for (S3), then
-$|q||\nu||s|>(|s|2^\eta)^{1-\varepsilon}$, i.e.\ $|q||\nu|>2^{\eta(1-\varepsilon)}|s|^{-\varepsilon}$. Since
-$|\nu|\le2^{\eta-1}$ we have $|s|<\frac32 3^J$, so $|s|^\varepsilon<2\cdot2^{\varepsilon\theta J}$ and
-$|\nu|/2^\eta>2^{-1-\varepsilon(\eta+\theta J)}/|q|$.
-If it is exceptional, $|s|2^\eta/(2^a3^bt)\le H_0(\varepsilon)$; as $3^b\mid s\neq 0$ this gives
-$2^\eta/(2^at)\le H_0(\varepsilon)$, and as $2^at\mid\nu\ne0$, $|\nu|/2^\eta\ge1/H_0(\varepsilon)$.
-\end{proof}
-
-\begin{lemma}\label{sparse}
-Let $\varepsilon\in(0,1)$, $0\le\kappa\le L$, $N=2^\kappa\ge H_0(\varepsilon)/2$, $0\le J,\eta\le L$,
-$C=C(J,\eta)$, $\mathcal R=\{n\in\Z:\|nC\|<1/(4N)\}$ and $\Delta=2^{\kappa-\varepsilon(1+\theta)L}$.
-\begin{itemize}
-\item[(a)] If $n\ne n'$ lie in $\mathcal R$ and $|n-n'|<\min(2^\eta,3^J)$, then $|n-n'|>\Delta$.
-\item[(b)] For real $X\ge1$ with $2X<3^J$: $\#(\mathcal R\cap[-X,X])\le4\max\bigl(1,(2X+1)/\min(\Delta,2^\eta)\bigr)$.
-\end{itemize}
-\end{lemma}
-\begin{proof}
-(a) $q=n-n'$ satisfies $\|qC\|<1/(2N)\le1/H_0(\varepsilon)$, $2^\eta\nmid q$, $0<|q|<3^J$, so by
-Lemma~\ref{corner} $|q|>N2^{-\varepsilon(\eta+\theta J)}\ge\Delta$. (b) If $2X+1\le2^\eta$ all differences
-are admissible in (a) and there are at most $2X/\Delta+1$ elements. Otherwise cover $[-X,X]$ by at most
-$2(2X+1)/2^\eta$ blocks of $2^\eta$ consecutive integers, each containing at most $2^\eta/\Delta+1$ elements.
-\end{proof}
-
-\begin{lemma}\label{smooth}
-Let $N\ge1$ and $G(t)=\sum_{|n|\le X}\widehat G(n)\e(nt)\ge0$ with all $\widehat G(n)\ge0$. Then for real $C$
-\[ \sum_{|\xi|<N}G(\xi C)\ \le\ \frac{\pi^2}{2}N\sum_{\substack{|n|\le X\\ \|nC\|<1/(4N)}}\widehat G(n). \]
-\end{lemma}
-\begin{proof}
-Let $V(\xi)=\frac{\pi^2}{8}\bigl(\frac{\sin(\pi\xi/4N)}{\pi\xi/4N}\bigr)^2$. Then $V\ge0$, $V(\xi)\ge1$ for
-$|\xi|\le N$, and $\sum_{\xi\in\Z}V(\xi)\e(\xi\alpha)=\frac{\pi^2}{2}N\max(0,1-4N\|\alpha\|)$. Hence
-$\sum_{|\xi|<N}G(\xi C)\le\sum_\xi V(\xi)G(\xi C)=\sum_n\widehat G(n)\sum_\xi V(\xi)\e(n\xi C)$.
-\end{proof}
-
-\section{Collisions of parity words}
-
-\begin{lemma}[Collision lemma]\label{collision}
-Let $W^1,\dots,W^{2r}$ be independent random words of length $\lambda$ with independent letters,
-$P(W^i_t=1)=p_{i,t}$, let $\epsilon_i\in\{\pm1\}$ and $D=\sum_i\epsilon_iy(W^i)\in\Z/2^\lambda$. Then for every
-$a$ and $0\le s\le\lambda$
-\[ P\bigl(D\equiv a\ (\mathrm{mod}\ 2^s)\bigr)\ \le\ \prod_{t<s}\frac{1+\prod_i|1-2p_{i,t}|}{2}. \]
-\end{lemma}
-\begin{proof}
-Induction on $s$. Let $\mathcal F_s$ be generated by the first $s$ letters of all words. By
-Lemma~\ref{terras}(c) the event $E_s=\{D\equiv a \bmod 2^s\}$ is in $\mathcal F_s$, and by
-Lemma~\ref{terras}(c),(d) the bit of weight $2^s$ of $y(W^i)$ equals $f_i\oplus W^i_s$ with $f_i$
-$\mathcal F_s$-measurable. On $E_s$, $D-a\equiv2^s(c+\sum_i(f_i\oplus W^i_s))\pmod{2^{s+1}}$ with $c$
-$\mathcal F_s$-measurable. The letters $W^i_s$ are independent of $\mathcal F_s$ and of each other, so
-$P(E_{s+1}\mid\mathcal F_s)=1_{E_s}\bigl(1\pm\prod_i(1-2p_{i,s})\bigr)/2$.
-\end{proof}
-
-Put $c_4(p)=\log_2\bigl(1+(2p-1)^4\bigr)$.
-
-\begin{corollary}\label{r4}
-Let $B$ be a block of cells of length $\ell$ with weights $k_c$, $p_c=k_c/\ell$,
-$W_B=\prod_{c\in B}W(\ell,k_c)$, $F_B(t)=\sum_{w\in W_B}\e(-tM(w))$. Then
-$|F_B(t)|^4=\sum_nr_4(n)\e(nt)$ with $r_4(n)\ge0$ and, for every $n$,
-\[ r_4(n)\ \le\ 2^{\,4\ell\sum_{c\in B}H(p_c)-\ell\sum_{c\in B}(1-c_4(p_c))}. \]
-\end{corollary}
-\begin{proof}
-$r_4(n)$ counts $(w_1,\dots,w_4)\in W_B^4$ with $M(w_3)+M(w_4)-M(w_1)-M(w_2)=n$; all words of $W_B$ have the
-same number $k_B$ of ones, so such a quadruple satisfies
-$y(w_1)+y(w_2)-y(w_3)-y(w_4)\equiv3^{-k_B}n$ modulo $2^{\lambda}$, $\lambda$ the length of $B$. Under the
-product measure with letters Bernoulli($p_c$) on cell $c$ every word of $W_B$ has probability
-$2^{-\ell\sum H(p_c)}$. Apply Lemma~\ref{collision} with $r=2$, $s=\lambda$.
-\end{proof}
-
-\section{Cells, profiles, and one block}
-
-Fix integers $L\ge\kappa\ge1$, $m,\ell\ge1$, $\lambda=m\ell$, $s_0=L-4\lambda\ge1$, $N=2^\kappa$, $n=L-\kappa$.
-Cell $0$ is $[0,s_0)$; cells $c=1,\dots,4m$ are $[s_0+(c-1)\ell,s_0+c\ell)$; block $B_i$ ($i=1,\dots,4$) is the
-union of the cells $(i-1)m+1,\dots,im$ and starts at $s_{B_i}=s_0+(i-1)\lambda$. A \emph{profile} is
-$\pi=(k_0;k_1,\dots,k_{4m})$; $W_\pi=W(s_0,k_0)\times\prod_{c\ge1}W(\ell,k_c)$; $p_c=k_c/\ell$ ($p_0=k_0/s_0$),
-$v_c=\theta p_c-1$; $h_j=\theta(k_0+\dots+k_j)-s_0-j\ell$, so $h_j-h_{j-1}=\ell v_j$. The profile is
-\emph{admissible} if $h_j>0$ for $0\le j\le4m$. Every word of $\ND_L$ lies in $W_\pi$ for exactly one
-admissible $\pi$, and there are at most $(L+1)^{4m+1}$ profiles. For block $B_i$ let
-\[ \textstyle\min_i=\min_{(i-1)m\le j\le im}h_j,\qquad d_i=h_{(i-1)m}-\min_i,\qquad R_i=h_{im}-\min_i, \]
-$J_{B_i}=k_0+\dots+k_{im}$ and $C_{B_i}=C(J_{B_i},L-s_{B_i})$.
-
-\begin{proposition}\label{oneblock}
-Let $\varepsilon\in(0,1)$ and assume {\rm(i)} $N\ge H_0(\varepsilon)/2$, {\rm(ii)}
-$\lambda\le\kappa-\varepsilon(1+\theta)L$, {\rm(iii)} $2^{s_0}\ge2\lambda2^\ell$. Then for every admissible
-profile and every block $B=B_i$
-\[ \sum_{|\xi|<N}|F_B(\xi C_B)|^4\ \le\ 4\pi^2\lambda N\,2^{R_i+\ell}\,
- 2^{\,4\ell\sum_{c\in B}H(p_c)-\ell\sum_{c\in B}(1-c_4(p_c))}. \]
-\end{proposition}
-\begin{proof}
-If $B$ has no ones the claim is trivial; let $k_B\ge1$. A one of $w\in W_B$ at position $t$ in the $j$-th cell
-of the block has $t<j\ell$ and at least $K_{j-1}$ ones before it ($K_{j-1}$ the number of ones in the first
-$j-1$ cells), so $t-\theta K_{j-1}<\ell-(h_{(i-1)m+j-1}-h_{(i-1)m})\le\ell+d_i$. By Lemma~\ref{size},
-$M(w)\le k_B3^{k_B-1}2^{d_i+\ell}$, and $3^{k_B}2^{d_i}=2^{\lambda+R_i}$. So $r_4$ is supported on $|n|\le X$
-with $X=2\max M(w)\le\frac{2\lambda}{3}2^{\lambda+R_i+\ell}$.
-Admissibility gives $d_i<h_{(i-1)m}$ and $2^{h_{(i-1)m}}=3^{J_B-k_B}/2^{s_B}$, whence
-$2X\le\frac{4k_B}{3}2^{\ell-s_B}3^{J_B}<3^{J_B}$ by (iii). With $\eta=L-s_B\ge\lambda$ and
-$\Delta\ge2^\lambda$ by (ii), Lemma~\ref{sparse}(b) gives
-$\#(\mathcal R\cap[-X,X])\le4\max(1,(2X+1)/2^\lambda)\le8\lambda2^{R_i+\ell}$. Now apply Lemma~\ref{smooth} to
-$G=|F_B|^4$ and bound each coefficient by Corollary~\ref{r4}.
-\end{proof}
-
-The factor $2^{R_i}$ is the loss of the method: a block whose height rises by $R_i$ from its minimum to its
-end has frequencies with $\lambda+R_i$ binary digits, while the collision lemma controls them modulo
-$2^\lambda$ only.
-
-\section{The optimisation}\label{constants}
-
-Let $a_1=\beta\log_2\frac{\beta}{1-\beta}=0.488077\ldots$, $A=1-c_4(\beta)=0.993232\ldots$, and for
-$v\in[-1,\theta-1]$, $p=(1+v)/\theta$,
-\[ \chi(v)=D(p\|\beta)-\tfrac14\bigl(c_4(p)-c_4(\beta)\bigr). \]
-
-\begin{lemma}\label{convex}
-(a) $H(\beta)-H(p)=a_1v+D(p\|\beta)$. (b) $\chi$ is convex and $\chi(0)=0$.
+\begin{lemma}\label{project}
+Suppose widths for \(G\) satisfy the assumptions of Lemma~\ref{corner}
+for every nonempty subset of \(G\). Give block \(i\) a real order
+\(1\le P_i<\infty\), and put \(u_i=(1-1/P_i)/2\).
+Suppose there is a random subset \(H\subseteq G\) such that
+\[
+ \PP(i\in H)=1/P_i,\qquad
+             \sum_{i\notin H}w_i\le\kappa-2\delta L
+                    \quad\text{for every outcome}.
+\]
+If \(r_i\) is supported on at most \(B_i\) tiles of consecutive
+integers of size \(2^{w_i}\), then for all sufficiently large \(L\)
+\[
+   \sum_{z\in\mathcal R_G}\prod_i r_i(z_i)
+        \le\prod_{i\in G} B_i^{2u_i} E_{P_i}(i)^{1/P_i}.
+\]
 \end{lemma}
 \begin{proof}
-(a) is the tangent-line identity for $H$ at $\beta$. (b) $\frac{d^2}{dp^2}D=\frac1{p(1-p)\ln2}\ge\frac4{\ln2}$.
-With $z=(2p-1)^2$, $\frac{d^2}{dp^2}c_4=\frac{16}{\ln2}\frac{z(3-z^2)}{(1+z^2)^2}$, and the last fraction is at
-most $0.88008$ on $[0,1]$ (its maximum is at $z^2=6-\sqrt{33}$). So $\frac14c_4''\le\frac{4}{\ln2}0.88008<\frac4{\ln2}$.
+Inside a product of tiles every such projection onto \(H\) is
+injective. Otherwise the nonzero differences in the remaining
+positions have frequency norm at most \(1/N\), contradicting
+Lemma~\ref{corner}. Use the probability on the resonant set in
+the box proportional to \(\prod_i r_i(z_i)\), omitting empty or
+zero-mass boxes. If \(V\) has this law, entropy subadditivity for
+each projection, followed by averaging, gives
+\(
+ \Ht(V)\le\sum_i\Ht(V_i)/P_i.
+\)
+The logarithm of the mass equals
+\(\Ht(V)+\sum_i\E\log r_i(V_i)\). By the entropy inequality
+\(\Ht(U)+\E\log g(U)\le\log\sum g\) applied to
+\(g=r_i^{P_i}\) on the tile, this is at most
+\(\sum_i P_i^{-1}\log\sum_{z\text{ in tile }i} r_i(z)^{P_i}\).
+Exponentiate, sum over the tiles and use H\"older separately for
+each coordinate.
 \end{proof}
 
-Take $v_+=0.06457$, $v_-=-0.06110$ and put $\mu_+=\chi'(v_+)$, $\mu_-=-\chi'(v_-)$,
-$I=\min\bigl(\chi(v_+)-v_+\chi'(v_+),\ \chi(v_-)-v_-\chi'(v_-)\bigr)$. Numerically
-\[ \mu_+\approx0.09074984,\quad\mu_-\approx0.15928652,\quad\mu_++\mu_--\tfrac14>3.6\cdot10^{-5},\quad I\approx-0.00391741, \]
-\[ g_1:=A+4I=0.97756284\ldots\ >\ H(\beta). \]
-By convexity, for all $v\in[-1,\theta-1]$
-\begin{equation}\label{tangents}
- \chi(v)\ge I+\mu_+v,\qquad \chi(v)\ge I-\mu_-v.
+The required random subset can be chosen without an independence
+assumption. Order the widths decreasingly and lay down successive
+half-open intervals of lengths \(1/P_i\) on the real line, starting at
+zero. For a uniform \(U\in[0,1)\), retain \(i\) if its interval contains
+a point of \(U+\Z\). Each marginal is \(1/P_i\). The number retained
+in any initial segment differs from its expectation by at most one.
+Summation by parts against the decreasing widths therefore gives
+\begin{equation}\label{round}
+ \sum_{i\notin H}w_i\le\sum_{i\in G}(1-1/P_i)w_i+\max_{i\in G}w_i .
+\end{equation}
+Indeed the sum of the successive width drops, including the last drop
+to zero, equals the largest width.
+
+\section{Prime-power estimates}\label{pp}
+
+We give details of the moment bounds to specify the finite inputs
+and the convention for the top Fourier level. Here \(P\ge2\) is an integer.
+Let \(q=2\) or \(3\), and fix \(0<\rho<1\). For \(q=2\) take the law of \(Y\) from independent
+bits of mean \(\rho\), using the consistent residues modulo \(2^n\).
+For \(q=3\) let \(g_1,g_2,\ldots\) be independent with
+\(\PP(g_i=j)=\rho(1-\rho)^{j-1}\) for \(j\ge1\), and use
+\[
+               Z=\sum_{j\ge0}3^j2^{-(g_1+\cdots+g_{j+1})}\in\Z_3 .
+\]
+Write \(U\) for the random \(q\)-adic integer in either case.
+For \(s\ge0\), taking the first \(s\) symbols (bits or gaps)
+gives a decomposition
+\[
+                  U=A+q^s B U',
+\]
+where \(B\) is a \(q\)-adic unit, \(A,B\) depend on the prefix
+and \(U'\) is an independent copy. This follows directly from
+concatenation or the series.
+
+With \(V\) an independent copy, \(f_n(x)=q^n\PP(U-V=x\bmod q^n)\),
+\(Q(n)=q^{-n}\sum_x f_n(x)^P\). We use \(P=2\) at \(q=3\).
+Let \(\bar f_n\) be the average over fibres modulo \(q^{n-1}\),
+i.e.\ the lift of \(f_{n-1}\).
+For \(P=2\) put \(S_n^*=Q(n)-Q(n-1)\).
+For \(q=2,\ P>2\), let \(\phi=\bar f_n\) and
+\(\tau=|f_n-\bar f_n|\), both functions on the \(2^{n-1}\) fibres.
+Let stars denote decreasing rearrangements and put
+\begin{equation}\label{star}
+ S_n^*=\sum_{\substack{2\le j\le P\\ j\ {\rm even}}}
+     \binom Pj\, 2^{1-n}\sum_i (\tau^*(i))^j(\phi^*(i))^{P-j}.
 \end{equation}
 
-\begin{theorem}\label{count}
-Under the hypotheses {\rm(i)--(iii)} of Proposition~\ref{oneblock},
-\[ \#\{y\in[0,2^n):\ \text{the parity word of $y$ of length $L$ lies in }\ND_L\}
- \ \le\ \pi^4\lambda(L+1)^{4m+1}2^\ell\cdot2^{H(\beta)L-g_1\lambda}. \]
-\end{theorem}
-\begin{proof}
-By Lemma~\ref{terras} it suffices to bound $c_\pi=\#\{w\in W_\pi:y(w)\in[0,2^n)\}$ for each admissible $\pi$
-by $\pi^4\lambda2^\ell2^{H(\beta)L-g_1\lambda}$. By Lemmas~\ref{fejer} and \ref{segments}(c), H\"older's
-inequality with four exponents $4$, and Proposition~\ref{oneblock},
-\[ c_\pi\le\frac{\pi^2}{4}2^{-\kappa}|W(s_0,k_0)|\prod_{i=1}^4\Bigl(\sum_{|\xi|<N}|F_{B_i}(\xi C_{B_i})|^4\Bigr)^{1/4}
- \le\pi^4\lambda2^{\ell}\,2^{s_0H(p_0)+E_\pi}, \]
-\[ E_\pi=\tfrac14\sum_iR_i+\sum_{c\ge1}\ell\bigl[H(p_c)-\tfrac14(1-c_4(p_c))\bigr]. \]
-By Lemma~\ref{convex}(a), $H(p_c)-\frac14(1-c_4(p_c))=H(\beta)-\frac A4-a_1v_c-\chi(v_c)$,
-$\sum_{c\ge1}\ell v_c=h_{4m}-h_0$, and $s_0H(p_0)\le s_0H(\beta)-a_1h_0$. In block $B_i$ let the minimum be
-attained at the boundary $j^*$. The cells before $j^*$ change the height by $-d_i$ in total and those after by
-$+R_i$; applying the second inequality of \eqref{tangents} to the former and the first to the latter,
-\[ \ell\sum_{c\in B_i}\chi(v_c)\ \ge\ \lambda I+\mu_-d_i+\mu_+R_i. \]
-Using $R_i=d_i+(h_{im}-h_{(i-1)m})$ we obtain
-\[ s_0H(p_0)+E_\pi\le H(\beta)L-g_1\lambda+\bigl(\tfrac14-\mu_+-\mu_-\bigr)\sum_id_i
- -\bigl(a_1-\tfrac14+\mu_+\bigr)h_{4m}-\bigl(\tfrac14-\mu_+\bigr)h_0\ \le\ H(\beta)L-g_1\lambda, \]
-because $\mu_++\mu_-\ge\frac14$, $0\le\mu_+\le\frac14$, $a_1>\frac14$, $d_i\ge0$ and $h_0,h_{4m}>0$.
-\end{proof}
-
-\section{Proof of Theorem \ref{main}}
-
-\begin{lemma}\label{descent}
-Let $\varepsilon\in(0,1)$ and $j_0=\lceil\log_2H_0(\varepsilon)\rceil+1$. If $y\ge1$, $T^j(y)\ge y$ for
-$1\le j\le L$, and the parity word of $y$ of length $L$ is not in $\ND_L$, then
-$y\le\max(j_02^{j_0},L2^{\varepsilon L})$.
+\begin{lemma}\label{rate}
+For \(m\ge1,\ s\ge0\),
+\(Q(s+m)-Q(s+m-1)\le Q(s)S_m^*\).
+Thus if \(R\ge1,\ R^{m-1}(R-1)\ge S_m^*\), then
+\(Q(n)\ll_m R^n\) for fixed \(q,P,\rho\).
 \end{lemma}
 \begin{proof}
-Let $j\le L$ be least with $3^{A_j}<2^j$, $a=A_j$, $u$ the prefix of length $j$. By Lemma~\ref{terras}(a),
-$y(2^j-3^a)\le M(u)$. All ones of $u$ are at positions of non-negative height, so $\dip(u)=0$ and
-$M(u)\le a3^{a-1}$ ($a=0$ would force $y\le0$). Apply (S3) to $(2^j,-3^a,-(2^j-3^a))$: either $2^j\le
-H_0(\varepsilon)$, whence $y<j_02^{j_0}$, or $2^j-3^a>2^{j(1-\varepsilon)}$, whence $y<L2^{\varepsilon L}$.
+Let \(\psi_n(\xi)=\E\ex(\xi U/q^n)\).
+Fourier expansion gives
+\[
+ Q(n)=\sum_{\xi_1+\cdots+\xi_P=0\bmod q^n}
+                   \prod_{i=1}^P|\psi_n(\xi_i)|^2.
+\]
+Tuples with every frequency divisible by \(q\) give precisely
+\(Q(n-1)\), since \(\psi_n(q\xi)=\psi_{n-1}(\xi)\).
+The increment thus restricts to tuples with at least one unit frequency.
+Set \(n=s+m\).
+Write \(\xi_i=\eta_i+q^m t_i\), with \(\eta_i\) representatives
+modulo \(q^m\), and expand each square by independent prefixes
+of \(U,V\) of length \(s\). The lifts \(t_i\) run over a coset of
+\(\sum_i t_i=0\bmod q^s\). Summing the prefix character over the
+coset gives zero unless all prefix differences \(A_i-A'_i\)
+coincide modulo \(q^s\), and otherwise its modulus is \(q^{s(P-1)}\).
+This last factor times the probability of coincidence is \(Q(s)\).
+Indeed, conditional on the prefixes, the tail factors are
+\(\psi_m(B_i\eta_i)\overline{\psi_m(B'_i\eta_i)}\),
+independent of the lifts. Each is bounded in modulus by
+\((|\psi_m(B_i\eta_i)|^2+|\psi_m(B'_i\eta_i)|^2)/2\).
+Thus it suffices to show for arbitrary units \(v_i\) that
+\[
+  \sum_{\substack{\sum_i\eta_i=0\bmod q^m\\
+                         \text{some }\eta_i\text{ a unit}}}
+             \prod_i|\psi_m(v_i\eta_i)|^2\le S_m^* .
+\]
+For \(P=2\) this is Cauchy--Schwarz on the units.
+In the binary case put \(h_i(x)=f_m(v_i^{-1}x)\).
+The sum equals \(\E_x\prod h_i(x)-\E_x\prod\bar h_i(x)\)
+for uniform \(x\bmod 2^m\). Expand in the means and deviations.
+Terms with an odd number of deviations cancel on each fibre.
+Every other nonconstant term is bounded by the average product
+of permutations of \(\tau\) and \(\phi\); sorting all in the same
+order bounds it from above. This last inequality follows also by
+writing each factor as an integral of indicators of superlevel sets
+and bounding the intersection by the smallest size. This gives
+\eqref{star}. Finally induct using
+\(Q(n)\le Q(n-1)+S_m^* Q(n-m)\) for \(n\ge m\).
+\end{proof}
+
+For \(0\le p\le1\) set
+\(A_\rho(p)=-p\log\rho-(1-p)\log(1-\rho)\).
+For a length-\(\lambda\) block of weight \(k=p\lambda\),
+the following estimates hold for every subset of words in the
+block, with \(u=(P-1)/(2P)\), \(d=(\log R)/(2P)\):
+\begin{equation}\label{flat}
+ \frac{\log E_P}{2P}\ \le\ O(1)+
+ \begin{cases}
+  \lambda(A_\rho(p)+d-u),&q=2,\\
+  \lambda(A_\rho(p)+p d-u\theta p),&q=3.
+ \end{cases}
+\end{equation}
+Indeed \(E_P\) counts \(P\) pairs with identical integer differences.
+Modulo \(2^\lambda\) this forces equal differences of \(Y\), and
+each word has probability \(2^{-\lambda A_\rho(p)}\).
+The probability of coincidence for \(P\) independent pairs is
+\(2^{-(P-1)\lambda}Q(\lambda)\). For \(q=3\), read the gaps
+backwards from the end, starting with \(g_1=\lambda-t_k\)
+and then successive distances between ones. The prescribed gaps
+have probability \(\rho^k(1-\rho)^{\sum g_j-k}\ge
+2^{-\lambda A_\rho(p)}\); they determine the word for fixed length.
+Moreover \(M(w)\equiv 2^\lambda Z\bmod 3^k\), so one can use
+\(3^{-(P-1)k}Q(k)\) instead. Lemma~\ref{rate} gives \eqref{flat}.
+
+Here are the finite inputs. Values of \(d_*\) round upwards.
+The integer \(z\) gives \(R=1+z/10^{12}\).
+\[
+\begin{array}{c|r|c|r|r|r|c}
+ \text{type}&q&\rho&P&m&z& d_*\\\hline
+ \mathrm{L}&2&5747/10000&20&21&1234053963&0.000045\\
+ \mathrm{M}&2&129/200&6&23&1932379464&0.000233\\
+ \mathrm{H}&3&127/200&2&16&5463273881&0.001970\\
+ \mathrm{S}&2&301/500&3&18&9689298&0.000003
+\end{array}
+\]
+The appendix gives the integer certificate for
+\(R^{m-1}(R-1)\ge S_m^*\) and \(d\le d_*\).
+
+
+\section{Choosing the moment orders}\label{choices}
+Write \(b(p)=\max(1,\theta p)\). For a row \(i\) of the preceding
+table set \(u_i=(1-1/P_i)/2\) and write \(G_i(p)\) for the
+coefficient of \(\lambda\) on the right of \eqref{flat} with
+\(d_*\) in place of \(d\). Use also a row \(\mathrm T\) with
+\(P_{\mathrm T}=1,\ u_{\mathrm T}=0,\ G_{\mathrm T}=A_{127/200}\):
+indeed \(E_1\) is the square of the number of words, and
+each has Bernoulli mass \(2^{-\lambda G_{\mathrm T}(p)}\).
+
+A convex combination of rows with weights \(\omega_i\) has
+\[
+ \frac1P=\sum_i\frac{\omega_i}{P_i},\qquad
+ u=\sum_i\omega_i u_i,\qquad G=\sum_i\omega_i G_i .
+\]
+For this choice \(\log E_P/(2P)\le\lambda G(p)+O(1)\).
+This follows by applying H\"older to
+\(r(z)^P=\prod_i(r(z)^{P_i})^{\omega_iP/P_i}\)
+and summing over \(z\). The error is uniform, since there are only
+five rows. With the weights held fixed, \(G\) is affine in its argument.
+
+\begin{lemma}\label{budget}
+In each of the following two cases there is a choice of rows depending
+on \(p\in[0,1]\) for which, writing \(D(p)=1-u b(p)\),
+\begin{equation}\label{aff}
+ 1/a\le D(p)\le 3/4,\qquad
+ G(p)\le cD(p)-h(p-\beta)-10^{-6}.
+\end{equation}
+The parameters are
+\[
+\begin{array}{c|c|c|c}
+ &a&c&h\\\hline
+ \text{short}&1.5&0.9288&\log(301/199)\\
+ \text{long}&1.91&0.9229&\log(5747/4253)
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+For the long case choose \(\mathrm L\) on \([0,\beta]\),
+\(\mathrm M\) on \((\beta,0.65403]\), and \(\mathrm H\) on
+\((0.65403,1]\). Then \(0.525\le D\le0.75\).
+The margin \(\Delta=cD-h(p-\beta)-G\) is affine on each piece.
+At the six endpoints (with both one-sided values) its values exceed
+\(10^{-6}\) times \(60,60,4216,4,6,136011\), respectively.
+
+For the short case use \(\mathrm S\) if \(p\le\beta\). Otherwise
+put \(b=\theta p\) and mix as follows:
+\[
+\begin{array}{c|c|c|c}
+ \text{range}&\text{first row}&\text{second row}&
+                     \text{weight of first row}\\\hline
+ 1<b\le4/3&\mathrm M&\mathrm H&2/b-3/2\\
+ 4/3<b\le\theta&\mathrm H&\mathrm T&4/(3b)
+\end{array}
+\]
+The weights lie in \([0,1]\) and give \(ub=1/3\) throughout,
+so that \(D=2/3\). On the first and last pieces \(\Delta\)
+is affine in \(p\); on the last piece
+\(G=A_{127/200}(p)-1/3+4\beta d_{\mathrm H,*}/3\).
+The respective minima exceed \(32\cdot10^{-6}\) and \(0.043\).
+
+In the middle range \(F(b)=b\Delta(\beta b)\) is quadratic.
+On each subinterval \([v,w]\), write \(t=(b-v)/(w-v)\).
+In the basis \((1-t)^2,2t(1-t),t^2\) its coefficients are
+\[
+ F(v),\quad 2F((v+w)/2)-(F(v)+F(w))/2,\quad F(w).
+\]
+For \([1,209/200]\) they exceed \(10^{-6}\) times
+\((1504,126,146)\), and for \([209/200,4/3]\) they exceed
+\(10^{-6}\) times \((146,273,57764)\). Positivity and the partition
+of unity give \eqref{aff}. All decimal bounds in this proof are checked
+by rational enclosures in Appendix~\ref{cert}.
+\end{proof}
+
+
+\section{Selection of the word length}
+
+We include the approximation argument that lets a single density
+control the range of a block's frequencies. Fix an arbitrarily small
+\(0<\xi<10^{-5}\). All implicit constants multiplying \(\xi n\)
+below can be taken absolute. Terms \(o_\xi(n)\) have \(\xi\) fixed.
+
+\begin{lemma}\label{grid}
+A binary word of length \(\lfloor a\log m\rfloor\), for either deadline \(a\), can, for all sufficiently large \(m\), after
+omitting a bounded terminal part depending only on \(\xi\), be cut
+into pairs of length \(2\lambda\) with
+\(a_\xi n\le\lambda\le\xi n\), for a constant \(a_\xi>0\).
+Write \(p_j\) for the density in pair \(j\), \(A_j(t)\) for the
+number of ones in its first \(t\) letters, and
+\[
+          e_j=\max_{0\le t\le2\lambda}|A_j(t)-p_j t|.
+\]
+One may arrange \(\sum_j e_j\le \xi n\).
+\end{lemma}
+\begin{proof}
+Choose integers \(B,K>100/\xi\), \(J>(100/\xi)^2\).
+Round the total length down to a multiple of \(2BK^J\).
+Divide into \(B\) equal intervals and refine each into \(K\)
+equal children for \(J\) successive levels. At each level take
+the mean square of the densities, weighted by length.
+The increase is the mean square change from parent to child.
+As the increases sum to at most one, for some refinement the mean
+absolute change is at most \(J^{-1/2}\). Use its parent intervals
+as pairs. In each parent, the discrepancy up to a child boundary
+is at most the sum of child lengths times the corresponding absolute
+changes. Inside a child add at most its length. Summing gives at most
+\(1.91 n(J^{-1/2}+1/K)\), as required.
+\end{proof}
+
+
+Let \(h_t(y)=\theta J_t(y)-t\). We first work with this height,
+which depends only on the parity word and is defined for all integers.
+\begin{lemma}\label{dip}
+For either triple \((a,c,h)\) of Lemma~\ref{budget}, all
+\(0\le d\le n/8\) and every interval of \(m\) consecutive integers,
+the number of starts satisfying
+\begin{equation}\label{barrier}
+ h_t(y)\ge-d\quad(0\le t\le\lfloor a\log m\rfloor)
+\end{equation}
+is at most \(2^{(c-\gamma)n+(1-c+h)d}\) for all sufficiently large
+\(n=\lceil\log m\rceil\), with some absolute \(\gamma>0\).
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{grid}. Reserve an initial segment of length \(B\),
+the smallest multiple of \(2\lambda\) at least \(d+30\xi n\).
+Take consecutive pairs after that segment up to the first time
+\begin{equation}\label{stop}
+ B+\sum_{j\ {\rm taken}}2\lambda D(p_j)\ge n+6\xi n .
+\end{equation}
+Include one further pair as a buffer. This is possible: excluding
+the buffer, the available left side is at least
+\[
+ B+(a n-B-2\lambda-O_\xi(1))/a
+ \ge n+10\xi n-2\xi n-O_\xi(1),
+\]
+since \(a\ge3/2\). The left side at stopping is at most \(n+8\xi n\).
+Write \(L\) for the length through the buffer, \(b_j=b(p_j)\),
+and \(u_j\) for the chosen value of \(u\). Then
+\[
+ \kappa=L-n\ge 2\lambda+6\xi n+
+       \sum_{j\ {\rm taken}}2\lambda u_j b_j.
+\]
+
+
+Sort the words into profiles recording the scale, \(B,L\), weights
+in each half-pair and \(\lceil e_j\rceil\), up to \(L\).
+There are \(n^{O_\xi(1)}\) profiles. Retain only profiles coming
+from at least one counted start. Enlarge each to a product of
+independent length-\(\lambda\) block sets. In each taken pair allow
+the specified weights and require prefix discrepancies relative to
+\(p_j\) of at most \(2\lceil e_j\rceil\) inside each half, which
+includes every original word. Use unrestricted words of the given
+weights for the initial part and buffer.
+In particular \eqref{barrier} still holds at all block endpoints,
+since the weights there are fixed.
+
+Put the first blocks of taken pairs in group one and the second
+blocks in group two. Give both halves of pair \(j\) width
+\(w_j=\lfloor\lambda b_j\rfloor\). Each group satisfies the
+separation hypotheses for every nonempty subset. In fact the
+starts are spaced by at least \(2\lambda>\theta\lambda\ge w_j\)
+and the buffer suffices at the end. Also
+\(\theta J_i\ge s_i+\lambda-d\) at each endpoint and
+\(s_1\ge d+4\lambda\) in every subset. The sum in the hypothesis
+of Lemma~\ref{corner} is at most
+\(O_\xi(1)2^{(\theta-5)\lambda}=o(1)\).
+
+In either group the omitted width in \eqref{round} is at most
+\[
+   \sum_{j\ {\rm taken}}2u_jw_j+\theta\lambda
+          \le \kappa-6\xi n .
+\]
+This permits \(\delta=\xi\) in Lemma~\ref{project}, since \(L\le1.91 n\).
+The number of blocks is bounded in terms of \(\xi\), so a single
+lower threshold for \(n\) suffices in the separation lemma.
+
+Inside one of the two blocks in pair \(j\), the position \(t_i\)
+of the \(i\)-th one satisfies \(i-1\ge p_j t_i-2\lceil e_j\rceil\).
+The weight \(k\) differs from \(\lambda p_j\) by at most
+\(2\lceil e_j\rceil\). Thus
+\[
+  M(w)\le \lambda\,
+  2^{\theta k+\lambda(1-\theta p_j)_+ +2\theta\lceil e_j\rceil}
+     \le \lambda\, 2^{\lambda b_j+4\theta\lceil e_j\rceil}.
+\]
+Consequently its differences occupy at most \(B_i\) tiles of width
+\(2^{w_j}\) with \(\log B_i=O(e_j+\log n)\).
+For each half use the rows and mixing weights selected at the density of the parent.
+Since the bound with these fixed weights is affine in the actual density,
+the two bounds add to \(2\lambda G(p_j)+O(1)\) for the pair.
+
+Bound the initial and buffer factors in \eqref{fejer} trivially
+by \(2^{B+2\lambda}\) in total, and apply Cauchy--Schwarz to the two
+groups in the frequency average. By \eqref{smooth} and
+Lemma~\ref{project}, each taken block contributes a factor
+\(B_i^{u_i} E_{P_i}(i)^{1/(2P_i)}\). The logarithm of the count
+for this profile is therefore at most
+\[
+   B+\sum_{j\ \mathrm{taken}}2\lambda G(p_j)+O(\xi n)+o_\xi(n).
+\]
+
+Here the tile losses contribute \(O(\sum_j e_j)+O_\xi(\log n)\).
+At the end of the last taken pair, \eqref{barrier} and the trivial
+bound \(B\) for the initial number of odd steps give
+\[
+ \sum_{j\ {\rm taken}}2\lambda(p_j-\beta)
+          \ge -\beta d-(1-\beta)B .
+\]
+The total length of the taken pairs exceeds \(n/2\) since
+\(B\le d+32\xi n\) and \(D\le1\).
+Using \eqref{aff}, the upper bound at \eqref{stop} and
+\(B=d+O(\xi n)\), we obtain, after summing all profiles, the
+following upper bound for the logarithm:
+\begin{align*}
+ & cn+(1-c)B+h\{\beta d+(1-\beta)B\}
+           -10^{-6}n/2+O(\xi n)+o_\xi(n)\\
+ &\qquad = cn+(1-c+h)d-10^{-6}n/2+O(\xi n)+o_\xi(n).
+\end{align*}
+Choose \(\xi\) sufficiently small first and then \(n\) sufficiently
+large. This leaves a fixed positive saving, uniformly in \(d\) and
+the position of the interval.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-It suffices to consider $0<\varepsilon<1/10$. Let $g=g_1$, $x$ large, $n=\lceil\log_2(x+1)\rceil$, $\varepsilon_1=\varepsilon/10$.
-
-\emph{Case $c\le1+15\varepsilon$.} Then $\gamma(c)+\varepsilon>H(\beta)$ because $15(g-H(\beta))<1$. With
-$L'=\lfloor\log_2x\rfloor$, a $y\le x$ with $\sigma(y)>\log_2x$ either is at most $x^{2\varepsilon_1}$
-(Lemma~\ref{descent}) or has its parity word of length $L'$ in $\ND_{L'}$; there are at most
-$|\ND_{L'}|2^{n-L'}\le4x^{H(\beta)}$ such $y<2^n$.
-
-\emph{Case $c>1+15\varepsilon$.} Let $L=\lfloor c\log_2x\rfloor$, $\kappa=L-n$, so
-$(c-1)\log_2x-3<\kappa\le(c-1)\log_2x$; $m=\lceil1/\varepsilon_1\rceil$,
-$\ell=\lfloor(\kappa-3\varepsilon_1L)/m\rfloor$, $\lambda=m\ell$, $s_0=L-4\lambda$. For large $x$:
-$3\varepsilon_1L<\kappa/2$, so $\ell\ge1$; $\kappa-3\varepsilon_1L-m<\lambda\le\kappa-\varepsilon_1(1+\theta)L$,
-which is (ii) with $\varepsilon_1$; $s_0\ge L-4\kappa+12\varepsilon_1L\ge12\varepsilon_1L-1$ (as $c\le\frac43$)
-and $\ell\le\varepsilon_1L$, so (iii) holds; and (i) holds. If $y\le x$ and $\sigma(y)>c\log_2x$ then
-$T^j(y)\ge y$ for $j\le L$, so by Lemma~\ref{descent} either $y\le x^{2\varepsilon_1}$ or $y\in[0,2^n)$ has
-its parity word of length $L$ in $\ND_L$. By Theorem~\ref{count} the number of the latter is at most
-$\pi^4\lambda(L+1)^{4m+1}2^{\ell}2^{H(\beta)L-g\lambda}$, and
-\[ H(\beta)L-g\lambda+\ell\le H(\beta)c\log_2x-g\bigl((c-1)\log_2x-3-3\varepsilon_1L-m\bigr)+\varepsilon_1L
- \le(\gamma(c)+7\varepsilon_1)\log_2x+O_\varepsilon(1). \]
-Since $(L+1)^{4m+1}=x^{o(1)}$ the count is at most $C_\varepsilon x^{\gamma(c)+\varepsilon}$, uniformly in $c$.
-For $\sigma(y)=\infty$ take $c=\frac43$.
+There are at most \(m^{0.8}\) positive starts below \(m^{0.8}\).
+For any remaining start counted in the theorem and any \(t\) up to
+the deadline, the exact identity
+\[
+ \log\frac{T^t(y)}y=h_t(y)+
+ \sum_{\substack{0\le i<t\\T^i(y)\ {\rm odd}}}
+       \log\left(1+\frac1{3T^i(y)}\right)
+\]
+has left side at least \(\log\eta\), while the sum is
+\(O(n/(\eta m^{0.8}))=o(1)\). Apply Lemma~\ref{dip} with
+\(d=\log(1/\eta)+1=o(n)\). The term \((1-c+h)d\) is absorbed
+by the saving \(\gamma n\). Finally \(2^n<2m\), and bounded
+\(m\) can be covered by enlarging the constant.
 \end{proof}
 
-\section{A sharper collision bound and Theorem \ref{refined}}\label{refine}
+\section{Visits to arbitrary intervals}
+We use the long case of Lemma~\ref{dip}, with \(c=0.9229\) and
+\(1-c+h<0.512\). A first crossing of a lower height compresses the
+set of possible outputs, even when several starting values lead to
+the same output.
 
-The proof above used Corollary~\ref{r4} only in the following form. Call $\mathfrak c:[0,1]\to[0,\infty)$ a
-\emph{flatness function} with constant $K_0$ if for all $\ell\ge1$, $0\le k\le\ell$ and all $a$,
-\begin{equation}\label{H1}
- \#\{(w_i)\in W(\ell,k)^4:\ y(w_1)+y(w_2)-y(w_3)-y(w_4)\equiv a\ (\mathrm{mod}\ 2^\ell)\}
- \ \le\ K_02^{\,4\ell H(k/\ell)-\ell(1-\mathfrak c(k/\ell))}.
-\end{equation}
-One can always replace $\mathfrak c$ by $\min(\mathfrak c,1)$, increasing
-$K_0$ to at least $1$, by the trivial bound $|W(\ell,k)|^4$.
 
-\begin{proposition}\label{general}
-Let $\mathfrak c$ be a flatness function with constant $K_0$, $\chi_{\mathfrak c}(v)=D(p\|\beta)-\frac14(\mathfrak
-c(p)-\mathfrak c(\beta))$, and let $I,\mu_+,\mu_-$ satisfy \eqref{tangents} for $\chi_{\mathfrak c}$ together
-with $0\le\mu_+\le\frac14$, $\mu_-\ge0$, $\mu_++\mu_-\ge\frac14$. Then Theorems~\ref{count} and \ref{main} hold
-with $g_1$ replaced by $g=1-\mathfrak c(\beta)+4I$ (and an extra factor $K_0^{4m}$ in Theorem~\ref{count}).
+\begin{theorem}\label{image}
+Let \(I\) be any interval of \(m\) consecutive integers. For
+\(t\ge 16\lceil\log m\rceil\) one has
+\[
+     \#\{(T^t(y),J_t(y)):y\in I\}\ll m^{0.923}.
+\]
+Consequently the set of distinct points on any one integer orbit
+meets \(I\) in \(O(m^{0.923})\) points. This last statement holds
+also for the shortcut \(3y-1\) map.
+\end{theorem}
+\begin{proof}
+Use a first crossing of \(h_j<-d\). At this crossing \(j\),
+\[
+ T^j(y)=2^{h_j}y+
+          \sum_{\substack{0\le i<j\\T^i(y)\ \mathrm{odd}}}
+                            \tfrac12\, 2^{h_j-h_{i+1}} .
+\]
+Every summand is at most \(1/2\) by first crossing.
+At fixed \(j,J_j\) all these outputs therefore lie in a single
+translated interval of length at most
+\(m2^{-d}+j+2\) in integer sites. The number of choices of
+\(j,J_j\) through \(O(n)\) steps is \(O(n^2)\).
+Within such a class the elapsed time and added odd count are fixed.
+One can therefore continue the count on the new interval or
+simply bound the number of eventual labels by its length.
+
+Here are explicit parameters to use at most eight stages.
+Let \(n=\lceil\log m\rceil\),
+\[
+  d_i=n\frac{(11/4)^{i-1}}{12500},\qquad
+  a_i=1-\frac1n\sum_{j<i}d_j\qquad (1\le i\le9).
+\]
+At stage \(i\le8\), intervals can be padded to length
+\(2^{a_i n+O(1)}\) if needed, starting with the original interval.
+Apply Lemma~\ref{dip} with depth \(d_i\), passing to the next stage
+at the indicated first crossing if it occurs within the deadline of that stage. Indeed, at each stage the new length is bounded by the preceding length times \(2^{-d_i}\) plus \(O(n)\). Thus after at most eight stages the total additive error is \(O(n)\), which permits the claimed padding since all \(a_i>0.84\).
+For \(i\le8\), \(d_i<a_i n/8\) and
+\[
+ c a_i+0.512 d_i/n
+       \le c+0.512/12500 <0.923 .
+\]
+The left side decreases because \(0.512(11/4-1)<c\).
+Thus all the starting points in a stage without a crossing
+contribute at most \(2^{(0.923-\delta)n}\) eventual labels per
+interval for an absolute \(\delta>0\) and all sufficiently large
+\(n\). The final intervals cost still less since \(a_9<0.86\).
+The number of intervals used is polynomial in \(n\): each node
+has \(O(n^2)\) children and the depth is bounded. A branch carries
+its fixed elapsed time and odd count, so the labels at its remaining
+time determine the final labels uniquely.
+Total time used is at most \(8\cdot1.91 n+O(1)<16n\) for large
+\(n\). Equal labels stay equal under further iteration, proving
+the first assertion, with small \(m\) covered by the implied constant.
+
+On a nonrepeating orbit the images of different dates at the same
+displacement are distinct. On an eventually periodic orbit take
+its list of distinct points ending just before the first repetition.
+Discarding at most \(16n\) points at the end makes the same argument
+apply to that list. Reflection \(y\mapsto-y\) conjugates the plus
+and minus maps, giving the last assertion.
+\end{proof}
+
+For example, on every escaping positive orbit \((x_i)\),
+\(\sum_i x_i^{-s}\) is bounded independently of the orbit for each
+fixed \(s>0.923\), by dyadic summation. The maximum of the first
+\(t\) points of such an orbit is \(\gg t^{1/0.923}\).
+
+
+\section{Starts above a fixed barrier}
+
+Following the descending stages in \cite{fb}, we count starts that
+avoid a prescribed lower level throughout a finite time interval.
+
+\begin{proposition}\label{fixed}
+For all integers \(M\ge L\ge1\), the number of \(y\in[2^M,2^{M+1})\)
+whose shortcut iterates stay at least \(2^L\) for \(0\le t\le50000M\)
+is
+\[
+                     O\big(2^M M^3 2^{-0.07701 L}\big).
+\]
 \end{proposition}
 \begin{proof}
-For a block $B$ of cells, $r_4(n)\le\prod_{c\in B}N_c$, where $N_c$ is the left side of \eqref{H1} for cell
-$c$ maximised over $a$: by Lemma~\ref{segments}(a) the $2$-adic number $-M(w)/3^{k_B}$ is a sum over the cells
-of $2^{(c-1)\ell}$ times a unit common to all words of $W_B$ times the corresponding number for the cell; reduce
-the equation modulo $2^\ell$, divide by $2^\ell$, and repeat. The rest of the proofs of
-Proposition~\ref{oneblock} and Theorem~\ref{count} is unchanged. In
-Theorem~\ref{main}, if $g\le H(\beta)$ the one-period estimate suffices;
-otherwise use $g\le1$, since $I\le0$ by \eqref{tangents} at $v=0$.
+At rank \(m\), i.e.\ in \([2^m,2^{m+1})\), aim to reach at most
+\(2^q\), \(q=\lfloor(1-1/20000)m\rfloor\), within
+\(\lfloor1.91m\rfloor\) steps.
+Call a point bad if it fails. At a bad point all multiplicative
+heights in this time range are at least
+\(-m/20000-3\) for large \(m\), since the log errors sum to
+\(O(m/2^q)\). By Lemma~\ref{dip} the number of bad points of
+rank \(m\) is \(O(2^{0.92299m})\), because
+\(0.9229+0.512/20000<0.92299\).
+
+Unless the point is bad, move to the first such landing and repeat.
+Each landing is in \((2^{q-1},2^q]\), because \(T(y)\ge y/2\).
+Ranks decrease at least geometrically, so the total time of
+completed stages and the last permitted test is at most
+\(1.91\cdot20000M<50000M\).
+A counted start either is bad already or must land on a bad point
+\(z\in(2^{q-1},2^q]\) with \(q\ge L\). This interval contains
+\(O(2^{0.92299q})\) bad points, including a possible endpoint.
+
+For bounded \(L\) the stated bound is trivial, so the ranks tested here may be assumed large.
+Fix a landing \(z\), time \(t\) and total odd count \(J\).
+During a completed stage ending at level \(v\), all inputs before
+that landing exceed \(2^v\), and the stage length is \(O(v+1)\).
+These \(v\)'s decrease strictly. Consequently
+\[
+ z=3^J 2^{-t}y\,\exp(e),\qquad
+ 0\le e\ll\sum_{v\ge q}(v+1)2^{-v}\ll(q+1)2^{-q},
+\]
+by summing the natural logarithms of the correction factors.
+For fixed \(z,t,J\) the original starts thus lie in an interval
+of length \(O((q+1)2^{M-q})\), since
+\(2^t3^{-J}z=O(2^M)\) whenever a start exists.
+There are \(O(M^2)\) choices of \(t,J\).
+Summing over landings and using \(q+1\ll M\) gives
+\(O(2^M M^3\sum_{q\ge L}2^{-0.07701q})\), as required.
 \end{proof}
 
-For $p\in[0,1]$ let $W$ be a word with independent Bernoulli($p$) letters and
-\begin{align*} Q_p(s)&=2^s\,P\bigl(y(W^1_{<s})+y(W^2_{<s})\equiv y(W^3_{<s})+y(W^4_{<s})\ (\mathrm{mod}\ 2^s)\bigr)
- =\sum_{\xi \bmod 2^s}|\psi_s(\xi)|^4,\\ \psi_s(\xi)&=E\,\e\bigl(\xi y(W_{<s})/2^s\bigr), \end{align*}
-where $W^1,\dots,W^4$ are independent copies of $W$ and $W_{<s}$ is the prefix of length $s$.
-$Q_p(s)$ is a polynomial in $p$ with integer coefficients, $1\le Q_p(s)\le2^s$, and $Q_p(1)=1+(2p-1)^4$.
-
-\begin{lemma}\label{submult}
-{\rm(a)} For $2$-adic units $u_i$ and any $a$:
-$P\bigl(\sum_i\epsilon_iu_iy(W^i_{<n})\equiv a \bmod 2^n\bigr)\le2^{-n}Q_p(n)$.
-{\rm(b)} $Q_p(n+n')\le Q_p(n)Q_p(n')$.
-{\rm(c)} For every $s\ge1$, $\mathfrak c^{(s)}(p)=\frac1s\log_2Q_p(s)$ is a flatness function with constant $2^s$.
-\end{lemma}
-\begin{proof}
-(a) The probability is $2^{-n}\sum_\xi\e(-a\xi/2^n)\prod_i\psi_n(\epsilon_iu_i\xi)$; apply H\"older with four
-exponents $4$ and note that $\xi\mapsto u_i\xi$ permutes $\Z/2^n$.
-(b) Write $W^i=U^iV^i$ with lengths $n,n'$. By Lemma~\ref{segments}(a) a collision modulo $2^{n+n'}$ forces a
-collision of the $U^i$ modulo $2^n$ and then, given the $U^i$, a twisted collision of the $V^i$ modulo
-$2^{n'}$ with units $3^{-|U^i|}$; apply (a).
-(c) Under Bernoulli($k/\ell$) every word of $W(\ell,k)$ has probability $2^{-\ell H(k/\ell)}$, so the left side
-of \eqref{H1} is at most $2^{4\ell H(p)-\ell}Q_p(\ell)$, and
-$Q_p(\ell)\le Q_p(s)^{\lfloor\ell/s\rfloor}2^s\le2^sQ_p(s)^{\ell/s}$ by (b).
-\end{proof}
-
-For $s=1$ this is Corollary~\ref{r4}. For $s=14$ the polynomial $Q_p(14)$ has degree $56$; an exact
-computation (Sturm sequences, and independently interval bisection with rational arithmetic) shows that the
-polynomial $E_s=4sQ^2-p(1-p)(QQ''-Q'^2)$ has no zero on $[0,1]$ for $s=14$.
-Its value at $1/2$ is positive. On $(0,1)$ the sign of $E_s$ is the sign
-of the second derivative of $\chi_{\mathfrak c^{(s)}}$, since $Q>0$.
-With the tangents at $v_\pm=\pm0.05332$
-one finds, in interval arithmetic,
-\[ \mathfrak c^{(14)}(\beta)\approx0.00126486,\quad \mu_+\approx0.11834804,\quad
- \mu_-\approx0.13169200,\quad I\approx-0.00332911. \]
-Thus $g=0.98541868\ldots$ and $(4H(\beta)-g)/3<0.9381345$.
-Proposition~\ref{general} now gives Theorem~\ref{refined}.
-
-\section{The top level of the fourth moment and Theorem \ref{top}}\label{toplevel}
-
-Put $S_n(p)=Q_p(n)-Q_p(n-1)$ for $n\ge1$, with $Q_p(0)=1$. Since $\psi_n(2\xi)=\psi_{n-1}(\xi)$,
-$S_n(p)=\sum_{\xi\ \mathrm{odd}\ \bmod 2^n}|\psi_n(\xi)|^4\ge0$.
-
-\begin{lemma}\label{toplemma}
-For $p\in[0,1]$ and $1\le k<n$: $S_n(p)\le Q_p(k)\,S_{n-k}(p)$. Consequently
-$Q_p(n)\le2^s\bigl(1+S_s(p)\bigr)^n$ for all $n\ge0$, $s\ge1$.
-\end{lemma}
-\begin{proof}
-Let $W=UV$ with $U$ of length $k$. For a word $w$ put $Y(w)=-M(w)/3^{|w|}\in\Z_2$, so that
-$y(w)\equiv Y(w)$ modulo $2^{\text{length}}$ and, by Lemma~\ref{segments}(a), $Y(UV)=Y(U)+2^k3^{-|U|}Y(V)$. Hence
-for odd $\xi$
-\[ \psi_n(\xi)=\sum_{u}P(u)\,\e\bigl(\xi Y(u)/2^n\bigr)\,\psi_{n-k}\bigl(3^{-|u|}\xi\bigr), \]
-the sum being over words $u$ of length $k$, $P(u)=p^{|u|}(1-p)^{k-|u|}$, and $\psi_{n-k}$ depending on its
-argument modulo $2^{n-k}$ only. Expanding $|\psi_n(\xi)|^4$ gives a sum over quadruples $(u_1,\dots,u_4)$ with
-weights $\prod P(u_i)$ of $\e(\xi D/2^n)\Pi_u(\xi)$, where $D=Y(u_1)+Y(u_2)-Y(u_3)-Y(u_4)$ and $\Pi_u$ is a
-product of four values of $\psi_{n-k}$ or their conjugates, depending on $\xi$ modulo $2^{n-k}$ only. Write the
-odd residues as $\xi=\eta+2^{n-k}t$, $\eta$ odd modulo $2^{n-k}$, $t$ modulo $2^k$. The sum over $t$ vanishes
-unless $D\equiv0\pmod{2^k}$, when it has modulus $2^k$. For such a quadruple H\"older's inequality gives
-$|\sum_\eta\e(\cdot)\Pi_u(\eta)|\le S_{n-k}$, because $\eta\mapsto3^{-j}\eta$ permutes the odd residues. Finally
-$2^k\sum_{D\equiv0}\prod P(u_i)=Q_p(k)$.
-For the consequence: for $n>s$, $S_n\le Q_p(n-s)S_s\le Q_p(n-1)S_s$, so $Q_p(n)\le(1+S_s)Q_p(n-1)$; and
-$Q_p(n)\le2^n$ always.
-\end{proof}
-
-Thus $\widehat{\mathfrak c}_s(p)=\log_2(1+S_s(p))$ is a flatness function with constant $2^s$, and so is
-$\mathfrak c^*=\min(\widehat{\mathfrak c}_s,\mathfrak c^{(s_1)})$ with constant $2^{\max(s,s_1)}$. At $p=\beta$
-one has $S_{22}(\beta)\approx4.408\cdot10^{-6}$ and $\mathfrak c^{(14)}(\beta)\approx1.26\cdot10^{-3}$.
-
-\begin{proof}[Proof of Theorem~\ref{top}]
-Take $s=22$, $s_1=14$. The function $\chi_{\widehat{\mathfrak c}_{22}}$ is not convex on the whole interval, but
-it is convex for $p\in[\frac{11}{20},\frac7{10}]$ (an exact root count for the corresponding polynomial), and
-$\chi_{\mathfrak c^{(14)}}$ is convex everywhere. Take the tangents to $\chi_{\widehat{\mathfrak c}_{22}}$ at
-$v_+=0.0500475$, $v_-=-0.0512346$; they lie below $\chi_{\mathfrak c^*}$ on the window by convexity, and
-outside the window because there they lie below the convex function
-$D(p\|\beta)-\frac14(\mathfrak c^{(14)}(p)-\widehat{\mathfrak c}_{22}(\beta))\le\chi_{\mathfrak c^*}$, as one
-checks from values and slopes at the two ends of the window. In interval arithmetic,
-$\mu_+\approx0.12569152$, $\mu_-\approx0.12430865$, $I\approx-0.00316687$, and
-$g=1-\widehat{\mathfrak c}_{22}(\beta)+4I=0.98732615\ldots$.
-Thus $(4H(\beta)-g)/3<0.9374987$. Apply Proposition~\ref{general}.
-\end{proof}
-
-\section{Ternary collisions and Theorem \ref{hybridthm}}\label{threeadic}
-
-The loss $2^{R_i}$ in Proposition~\ref{oneblock} comes from the cells after the minimum of a block. For those
-cells we count collisions modulo powers of $3$ instead. For a word $w\in W(\ell,k)$ with ones at
-$t_1<\dots<t_k$ define backward gaps $g_1=\ell-t_k$, $g_{i+1}=t_{k-i+1}-t_{k-i}$ and $G_j=g_1+\dots+g_j$. Then
-\begin{equation}\label{backward}
- M(w)=2^\ell\sum_{j<k}3^j2^{-G_{j+1}}.
-\end{equation}
-Let $0<p'<1$, let $g_1,g_2,\dots$ be independent with $P(g=r)=p'(1-p')^{r-1}$, $Z=\sum_{j\ge0}3^j2^{-G_{j+1}}\in\Z_3$,
-$\varphi_k(\xi)=E\,\e(\xi Z/3^k)$ and
-\begin{align*} Q^{(3)}_{p'}(k)&=\sum_{\xi\bmod3^k}|\varphi_k(\xi)|^4=3^kP\bigl(Z^1+Z^2\equiv Z^3+Z^4\ (\mathrm{mod}\ 3^k)\bigr),\\
- S^{(3)}_k(p')&=Q^{(3)}_{p'}(k)-Q^{(3)}_{p'}(k-1)\ \ge0 . \end{align*}
-
-\begin{lemma}\label{three}
-{\rm(a)} $S^{(3)}_{k+k'}(p')\le Q^{(3)}_{p'}(k)\,S^{(3)}_{k'}(p')$ for $k,k'\ge1$.
-{\rm(b)} If $k_0\ge1$ and $r\ge1$ satisfy $r^{k_0-1}(r-1)\ge S^{(3)}_{k_0}(p')$, then $Q^{(3)}_{p'}(k)\le3^{k_0}r^k$
-for all $k\ge0$.
-\end{lemma}
-\begin{proof}
-(a) $Z=Y_k+3^k2^{-G_k}Z'$, where $Y_k=\sum_{j<k}3^j2^{-G_{j+1}}$ depends on $g_1,\dots,g_k$ and $Z'$ is an
-independent copy of $Z$. Now argue as in Lemma~\ref{toplemma}, with $\xi=\eta+3^{k'}t$, $3\nmid\eta$, and the
-permutations $\eta\mapsto2^{-G}\eta$ of the units modulo $3^{k'}$.
-(b) For $n<k_0$, $Q^{(3)}(n)\le3^n$. For $n\ge k_0$, by (a) and induction
-(at $n=k_0$ use $Q^{(3)}(0)=1$ directly),
-$Q^{(3)}(n)\le Q^{(3)}(n-1)+S^{(3)}_{k_0}Q^{(3)}(n-k_0)\le3^{k_0}r^{n-k_0}(r^{k_0-1}+S^{(3)}_{k_0})\le3^{k_0}r^n$.
-\end{proof}
-
-Part (a) also gives a second usable rate. Suppress the subscript $p'$ and
-write $Q=Q^{(3)}$. Summing $S^{(3)}_{u+j}\le Q(u)S^{(3)}_j$ over
-$1\le j\le v$ yields $Q(u+v)\le Q(u)Q(v)$. Splitting $k$ into blocks
-of length $k_0$ and a remainder gives
-$Q(k)\le 3^{k_0}Q(k_0)^{k/k_0}$. Thus, given $Q(k_0)\le\overline Q$
-as well as $S^{(3)}_{k_0}\le\overline S$, one may take the smaller of
-$\log_2 r$ and $k_0^{-1}\log_2\overline Q$ as a growth rate in bits,
-where $r^{k_0-1}(r-1)\ge\overline S$.
-
-Let $N_3(\ell,k)$ be the largest number of quadruples $(w_i)\in W(\ell,k)^4$ with
-$M(w_1)+M(w_2)-M(w_3)-M(w_4)\equiv a\pmod{3^k}$, over all $a$.
-
-\begin{lemma}[Tilted reference]\label{tilt}
-Let $p'$, $k_0$, $r$ be as in Lemma~\ref{three}(b) and $\varkappa=\log_2r$. Then for $\ell\ge1$, $0\le k\le\ell$,
-$p=k/\ell$:
-\[ N_3(\ell,k)\ \le\ 3^{k_0}\,2^{4\ell H(p)}\,3^{-k}\,2^{\ell[4D(p\|p')+p\varkappa]}, \]
-and trivially $N_3(\ell,k)\le2^{4\ell H(p)}=2^{4\ell H(p)}3^{-k}2^{\ell\theta p}$.
-\end{lemma}
-\begin{proof}
-By \eqref{backward}, $M(w)\equiv2^\ell Y_k(g)\pmod{3^k}$, and $w\mapsto(g_1,\dots,g_k)$ is injective. Under the
-geometric law the vector $(g_1,\dots,g_k)$ has probability
-$p'^k(1-p')^{G_k-k}\ge p'^k(1-p')^{\ell-k}=2^{-\ell[H(p)+D(p\|p')]}$. Hence the number of quadruples is at most
-$2^{4\ell[H(p)+D(p\|p')]}\,P(Z^1+Z^2-Z^3-Z^4\equiv2^{-\ell}a \bmod 3^k)\le2^{4\ell[H(p)+D(p\|p')]}3^{-k}Q^{(3)}_{p'}(k)$,
-the last step by orthogonality and H\"older's inequality. Use Lemma~\ref{three}(b).
-\end{proof}
-
-The proof uses only $Q^{(3)}_{p'}(k)\le 3^{k_0}2^{k\varkappa}$, so either
-rate just established is valid. For a finite family of such references the function
-\[ \mathfrak c_3(p)=\min\Bigl(\theta p,\ \min_j\bigl[4D(p\|p'_j)+p\varkappa_j\bigr]\Bigr) \]
-satisfies $N_3(\ell,k)\le K_3\,2^{4\ell H(k/\ell)}3^{-k}2^{\ell\mathfrak c_3(k/\ell)}$ with $K_3=3^{\max k_{0,j}}$. The
-reference density $p'$ need not be the density of the cell, and only finitely many numbers
-$S^{(3)}_{k_0}(p')$ are required.
-
-\begin{proposition}\label{hybridblock}
-Let $\mathfrak c_2$ be a flatness function with constant $K_2$ and $\mathfrak c_3$, $K_3$ as above. Under the
-hypotheses of Proposition~\ref{oneblock}, for every admissible profile, every block $B=B_i$, every boundary
-$j^*$ at which the minimum of the block is attained, and every $t\in[0,1]$,
-\begin{multline*} \sum_{|\xi|<N}|F_B(\xi C_B)|^4\le4\pi^2\lambda N2^\ell(K_2K_3)^m\,2^{4\ell\sum_{c\in B}H(p_c)-\lambda}\\
- \times2^{\,\ell\sum_{c\le j^*}\mathfrak c_2(p_c)+t\,(R_i+\ell\sum_{c>j^*}\mathfrak c_2(p_c))+(1-t)\,\ell\sum_{c>j^*}\mathfrak c_3(p_c)},
-\end{multline*}
-where $c\le j^*$ and $c>j^*$ refer to the cells of $B$ before and after that boundary.
-\end{proposition}
-\begin{proof}
-As before the left side is at most $\frac{\pi^2}2N\cdot8\lambda2^{R_i+\ell}\max_nr_4(n)$. Cut the block at any
-cell boundary $j$: $w=w'w''$, and let $K''$ be the number of ones of $w''$. By Lemma~\ref{segments}(a) the
-equation defining $r_4(n)$ reads $3^{K''}D'+2^{j\ell}D''=n$, where $D'$, $D''$ are the signed sums of the $M(w'_i)$
-and of the $M(w''_i)$. It forces $D'\equiv3^{-K''}n$ modulo $2^{j\ell}$ and $D''\equiv2^{-j\ell}n$ modulo
-$3^{K''}$. The first congruence has at most $\prod_{c\le j}N_c$ solutions, as in the proof of
-Proposition~\ref{general}. For the second, $D''=\sum_{c>j}3^{K''-K''_c}2^{(c-j-1)\ell}D_c$, where $K''_c$ counts
-the ones of $w''$ up to the end of cell $c$ and $D_c$ is the signed sum for cell $c$; modulo $3^{k_m}$ only
-the last cell survives, which leaves at most $N_3(\ell,k_m)$ choices for it; subtract, divide by $3^{k_m}$ and
-repeat. Therefore
-\[ r_4(n)\le(K_2K_3)^m2^{4\ell\sum_cH(p_c)}\cdot2^{-j\ell+\ell\sum_{c\le j}\mathfrak c_2(p_c)}\cdot3^{-K''}2^{\ell\sum_{c>j}\mathfrak c_3(p_c)}. \]
-For $j=m$ this is the bound used so far. For $j=j^*$ the heights rise by $R_i$ after the cut, i.e.\
-$\theta K''=(m-j^*)\ell+R_i$, so $2^{R_i}3^{-K''}=2^{-(m-j^*)\ell}$ and the factor $2^{R_i}$ disappears. Interpolate
-between the two bounds with weights $t$ and $1-t$.
-\end{proof}
-
-\begin{proposition}\label{hybridgeneral}
-With $\mathfrak c_2,\mathfrak c_3$ as above and $t\in[0,1]$ put
-$\chi_2(v)=D(p\|\beta)-\frac14(\mathfrak c_2(p)-\mathfrak c_2(\beta))$ and
-$\chi_{3,t}(v)=D(p\|\beta)-\frac14\bigl(t\,\mathfrak c_2(p)+(1-t)\mathfrak c_3(p)-\mathfrak c_2(\beta)\bigr)$.
-Suppose that for all $v\in[-1,\theta-1]$
-\[ \chi_2(v)\ge I-\mu_-v,\qquad\chi_{3,t}(v)\ge I+\mu_+v,\qquad0\le\mu_+\le\tfrac t4,\quad\mu_-\ge0,\quad\mu_++\mu_-\ge\tfrac t4. \]
-Then Theorems~\ref{count} and \ref{main} hold with $g_1$ replaced by
-$g=1-\mathfrak c_2(\beta)+4I$ and with an extra factor $(K_2K_3)^m$ in
-the finite count of Theorem~\ref{count}.
-\end{proposition}
-\begin{proof}
-Repeat the proof of Theorem~\ref{count} with Proposition~\ref{hybridblock}. The cells before the minimum of a
-block contribute $H(\beta)-\frac14(1-\mathfrak c_2(\beta))-a_1v_c-\chi_2(v_c)$ each (times $\ell$), those after it
-the same with $\chi_{3,t}$, and the rise enters as $\frac t4R_i$. Hence
-\[ s_0H(p_0)+E_\pi\le H(\beta)L-g\lambda+\bigl(\tfrac t4-\mu_+-\mu_-\bigr)\sum_id_i-\bigl(a_1-\tfrac t4+\mu_+\bigr)h_{4m}
- -\bigl(\tfrac t4-\mu_+\bigr)h_0\le H(\beta)L-g\lambda. \qedhere\]
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{hybridthm}]
-Take $\mathfrak c_2=\mathfrak c^*$ of Section~\ref{toplevel} ($s=22$, $s_1=14$) and $\mathfrak c_3$ from the
-reference data of Table~\ref{refdata} and the supplementary rows at depths
-$14$ and $16$. There are $22$ distinct reference densities in total. With
-\[ t=\tfrac{21}{100},\qquad\mu_+=0,\qquad\mu_-=\tfrac{21}{400},\qquad I=-5887\cdot10^{-7}, \]
-the two inequalities of Proposition~\ref{hybridgeneral} hold: the first by the convexity argument of the proof
-of Theorem~\ref{top}; the second on a subdivision of $[0,1]$ into $120$ intervals, on each of which
-$\mathfrak c_3$ is replaced by one of its defining terms and $\mathfrak c_2$ by an upper bound, the remaining
-function being convex in $p$ and bounded below from its value and derivative at the midpoint, in interval
-arithmetic. Then $g=1-\widehat{\mathfrak c}_{22}(\beta)+4I=0.99763884\ldots$ and $(4H(\beta)-g)/3<0.9340611$.
-\end{proof}
-
-\begin{table}[h]
-\caption{Approximate values of the reference bounds for $k_0=17$.
-The proof uses the exact dyadic $p'$ and rational $\overline S$ in the
-supplement; $r^{16}(r-1)=\overline S$ and $\varkappa=\log_2r$.}\label{refdata}
-\begin{tabular}{c|cccccccc}
-$p'$&0.61&0.62&0.625&0.63&0.635&0.64&0.65&0.66\\ \hline
-$10^3\,\overline S$&0.9063&1.7501&2.4287&3.3678&4.6669&6.4634&12.378&23.667\\
-$10^3\,\varkappa$&1.288&2.455&3.371&4.609&6.267&8.464&15.036&25.505
-\end{tabular}
-\end{table}
-
-\section{Several blocks at once and Theorem \ref{threehalves}}\label{several}
-
-With one free block at a time the count cannot use more than $\frac43\log_2x$ steps. To go further we let
-several blocks share the frequency budget.
-
-\subsection{A corner lemma for several blocks}
-
-\begin{lemma}\label{multicorner}
-Let $\varepsilon\in(0,1)$, $r\ge1$, and let $[s_i,e_i)$, $1\le i\le r$, be integer intervals with
-$0\le s_1<e_1\le s_2<\dots\le s_r<e_r\le L$, $\lambda_i=e_i-s_i$. Let $J_1\le\dots\le J_r\le L$ be integers with
-$3^{J_i}>2^{e_i}$, $C_i=C(J_i,L-s_i)$, and assume $2^{s_1}\ge r$. Then for every $n\in\Z^r\setminus\{0\}$ with
-$|n_i|<2^{\lambda_i}$ for all $i$,
-\[ \|n_1C_1+\dots+n_rC_r\|\ \ge\ \min\Bigl(\frac1{H_0^{(r+2)}(\varepsilon)},\ \frac{2^{-\varepsilon(1+\theta)L}}{\prod_{n_i\ne0}|n_i|}\Bigr). \]
-\end{lemma}
-\begin{proof}
-Omit zero coordinates and relabel; this can only decrease the required
-exceptional height, which was defined using \emph{at most} $r+2$ terms.
-Put $\eta_1=L-s_1$ and $q=\sum_in_i3^{J_r-J_i}2^{s_i-s_1}$. As in Lemma~\ref{corner},
-$\|\sum n_iC_i\|=|\nu|/2^{\eta_1}$ with $\nu$ the least absolute residue of $q3^{-J_r}$ modulo $2^{\eta_1}$, and
-with $s=(q-\nu3^{J_r})/2^{\eta_1}$,
-\[ \sum_{i\le r}x_i+x_\nu+x_s=0,\qquad x_i=n_i3^{J_r-J_i}2^{s_i-s_1},\quad x_\nu=-\nu3^{J_r},\quad x_s=-s2^{\eta_1}. \]
-Since $0\le v_2(n_i)<\lambda_i$, the $2$-adic valuations of $x_1,\dots,x_r$ increase strictly and are smaller
-than $\eta_1$. Hence no non-empty sum of $x_i$'s vanishes, and $\nu\ne0$. If $\sum_{i\in I}x_i+x_\nu=0$ with
-$I\ne\emptyset$ and $i_0=\min I$, then $\nu=2^{s_{i_0}-s_1}\nu'$ and, using $3^{-J_i}<2^{-e_i}$,
-$|\nu'|\le\sum_{i\in I}|n_i|3^{-J_i}2^{s_i-s_{i_0}}<r2^{-s_1}\le1$, which is impossible; in particular $s\ne0$.
-It follows that the $r+2$ terms are non-zero and no proper non-empty subsum vanishes (pass to the complement
-if the subsum contains $x_s$). Let $G=2^a3^bt$ be the gcd of the terms; then $2^at\mid\nu$, $3^bt\mid s$,
-$t\mid n_i$, the $\Sf$-parts of the reduced terms are at most $|n_i|/t$, $|\nu|/(2^at)$, $|s|/(3^bt)$, and the
-maximum is at least $|s|2^{\eta_1}/(2^a3^bt)$. If the reduced tuple is exceptional for (S$(r+2)$) we get
-$|\nu|/2^{\eta_1}\ge1/H_0^{(r+2)}(\varepsilon)$ as before. Otherwise
-$|\nu|\prod|n_i|>|s|^{-\varepsilon}2^{\eta_1(1-\varepsilon)}$, and $|s|<3^{J_r}\le3^L$ because
-$|x_i|<3^{J_r}2^{-s_1}$.
-\end{proof}
-
-\subsection{The design}
-
-Fix an integer $P\ge2$ and put $\varpi=\frac{P-1}{2P}$. Let $L\ge\kappa\ge1$, $N=2^\kappa$, $n=L-\kappa$,
-$\lambda=m\ell$, $s_0=L-2P\lambda\ge1$; cells, profiles, heights, dips and rises are defined as in Section~5
-with $2P$ blocks $B_1,\dots,B_{2P}$ of $m$ cells each, in two groups $\mathcal G_1=\{B_1,\dots,B_P\}$,
-$\mathcal G_2=\{B_{P+1},\dots,B_{2P}\}$. Write $C_i=C_{B_i}$, $F_i=F_{B_i}$,
-\begin{gather*} |F_i(t)|^2=\sum_nr_i(n)\e(nt),\qquad r_i(n)=\#\{(w,w')\in W_{B_i}^2:M(w)-M(w')=n\},\\
- E_P(B_i)=\sum_nr_i(n)^P. \end{gather*}
-Assume, for a given $\varepsilon$,
-\begin{equation}\label{hypP}
- N\ge H_0^{(P+1)}(\varepsilon),\qquad(P-1)\lambda\le\kappa-\varepsilon(1+\theta)L,\qquad2^{s_0}\ge P.
-\end{equation}
-
-\begin{proposition}\label{onegroup}
-Under \eqref{hypP}, for every admissible profile and each group $\mathcal G$,
-\[ \sum_{|\xi|<N}\prod_{i\in\mathcal G}|F_i(\xi C_i)|^2\ \le\ \frac{\pi^2}2N\prod_{i\in\mathcal G}
- \bigl(2\lambda2^{R_i+\ell}\bigr)^{1-1/P}E_P(B_i)^{1/P}. \]
-\end{proposition}
-\begin{proof}
-As in Lemma~\ref{smooth}, the left side is at most
-$\frac{\pi^2}2N\sum_{n\in\mathcal R}\prod_ir_i(n_i)$ with
-$\mathcal R=\{n\in\Z^{\mathcal G}:\|\sum n_iC_i\|<1/(4N)\}$. Cut $\Z$ into tiles $[u2^\lambda,(u+1)2^\lambda)$.
-If $n,n'\in\mathcal R$ have all coordinates in the same tiles and one coordinate equal, then $d=n-n'$ has
-$|d_i|<2^\lambda$ and at most $P-1$ non-zero coordinates, and $\|\sum d_iC_i\|<1/(2N)$; by
-Lemma~\ref{multicorner} (the block ends are above the line by admissibility) and \eqref{hypP}, $d=0$. So on
-$\mathcal R\cap\prod T_i$ every coordinate projection is injective, and H\"older's inequality with $P$ exponents
-$P$ gives
-$\sum_{n\in\mathcal R\cap\prod T_i}\prod r_i(n_i)\le\prod_i(\sum_{t\in T_i}r_i(t)^P)^{1/P}$.
-Sum over the tiles; $r_i$ is supported on $|n|\le\frac\lambda32^{\lambda+R_i+\ell}$ (proof of
-Proposition~\ref{oneblock}), which meets at most $2\lambda2^{R_i+\ell}$ tiles, and H\"older over these tiles
-gives the factor $(2\lambda2^{R_i+\ell})^{1-1/P}$.
-\end{proof}
-
-\subsection{Collision counts of higher order}
-
-For $\ell\ge1$, $0\le k\le\ell$ let $\rho_{\ell,k}(x)=\#\{(w,w')\in W(\ell,k)^2:y(w)-y(w')\equiv x \bmod 2^\ell\}$
-and $N_2^{[P]}(\ell,k)=\sum_x\rho_{\ell,k}(x)^P$ (for $P=2$ this is the quantity in \eqref{H1} at $a=0$, and it
-is the maximum over $a$ by the Cauchy--Schwarz inequality).
-
-\begin{lemma}\label{peelP}
-For a block $B$ of cells of length $\ell$ with weights $k_c$: $E_P(B)\le\prod_{c\in B}N_2^{[P]}(\ell,k_c)$.
-\end{lemma}
-\begin{proof}
-For shifts $\gamma\in\Z_2^P$ let $E_P(B;\gamma)$ count the tuples $(w_a,w_a')_{a\le P}$ for which the numbers
-$Y(w_a)-Y(w_a')-\gamma_a$ coincide; $E_P(B)=E_P(B;0)$. Modulo $2^\ell$ only the first cells matter, and the
-number of admissible tuples of first cells is
-$\sum_x\prod_a\rho_{\ell,k_1}(x+\gamma_a)\le N_2^{[P]}(\ell,k_1)$ by H\"older. Given the first cells, the rest
-of the tuple is counted by $E_P(B'';\gamma'')$ for the remaining block and new shifts, since
-$Y(w)=Y(w_1)+2^\ell3^{-k_1}Y(w'')$. Induction.
-\end{proof}
-
-For $\rho\in(0,1)$ let $W,W'$ be independent Bernoulli($\rho$) words, $D_n=y(W_{<n})-y(W'_{<n})$ modulo $2^n$,
-$f_n(x)=2^nP(D_n=x)$ and $Q^{[P]}_\rho(n)=2^{-n}\sum_xf_n(x)^P$. As in Lemma~\ref{submult}(c), for every
-$\rho$ and $p=k/\ell$,
-\begin{equation}\label{refP}
- N_2^{[P]}(\ell,k)\ \le\ 2^{2P\ell[H(p)+D(p\|\rho)]}\,2^{-\ell(P-1)}\,Q^{[P]}_\rho(\ell):
-\end{equation}
-every word of $W(\ell,k)$ has probability $2^{-\ell[H(p)+D(p\|\rho)]}$ under Bernoulli($\rho$).
-
-\begin{lemma}\label{topP}
-Let $\phi=f_{n-1}$ and $\tau(\bar x)=|f_n(x)-f_{n-1}(\bar x)|$, functions on $\Z/2^{n-1}$ ($x$ either lift of
-$\bar x$), and let $\phi^*,\tau^*$ be their decreasing rearrangements. Put
-\[ S^*_n=\sum_{2\le j\le P,\ j\ \mathrm{even}}\binom Pj\,2^{-(n-1)}\sum_i\tau^*(i)^j\phi^*(i)^{P-j}. \]
-Then $Q^{[P]}_\rho(n)-Q^{[P]}_\rho(n-1)\le Q^{[P]}_\rho(k)\,S^*_{n-k}$ for $1\le k<n$. Consequently, if
-$n_0\ge1$ and $r\ge1$ satisfy $r^{n_0-1}(r-1)\ge S^*_{n_0}$, then $Q^{[P]}_\rho(n)\le2^{n_0(P-1)}r^n$ for all $n$.
-\end{lemma}
-\begin{proof}
-Since $\widehat{f_n}(\xi)=|\psi_n(\xi)|^2$, we have
-$Q^{[P]}(n)=\sum_{\xi_1+\dots+\xi_P\equiv0}\prod_a|\psi_n(\xi_a)|^2$, and the difference $Q^{[P]}(n)-Q^{[P]}(n-1)$
-is the part of this sum with not all $\xi_a$ even. Insert the expansion of $\psi_n$ from the proof of
-Lemma~\ref{toplemma} for each factor, write $\xi_a=\eta_a+2^{n-k}t_a$, and sum over the $t_a$: only tuples of
-prefixes $(u_a,u_a')$ whose differences $Y(u_a)-Y(u_a')$ are mutually congruent modulo $2^k$ survive, with
-total weight $Q^{[P]}(k)$, and for each of them the remaining sum over $\eta$ is at most
-$\sum_\eta\prod_a\frac12(|\psi_{n-k}(\theta_a\eta_a)|^2+|\psi_{n-k}(\theta_a'\eta_a)|^2)$ with odd dilations
-$\theta_a,\theta_a'$, the sum being over $\eta$ with $\sum\eta_a\equiv0$, not all even. It remains to bound
-$T(v)=\sum_\eta\prod_a|\psi_m(v_a\eta_a)|^2$ for odd $v_a$, $m=n-k$. In the preceding lift
-sum the $t_a$ range over one coset of $\sum_a t_a=0\bmod 2^k$.
-Its character sum is zero unless the prefix differences are congruent;
-otherwise its modulus is $2^{k(P-1)}$. Multiplying by the probability
-of that congruence gives precisely $Q^{[P]}(k)$.
-With $g_a(x)=f_m(v_a^{-1}x)$ and
-$\bar g_a$ its average over the fibres $\{x,x+2^{m-1}\}$, $T(v)=E\prod g_a-E\prod\bar g_a$. Put
-$d_a=g_a-\bar g_a$, which changes sign under $x\mapsto x+2^{m-1}$; in the expansion of $\prod(\bar g_a+d_a)$
-the terms with an odd number of $d$'s have mean zero. The remaining terms are bounded by
-$E[\prod_{a\in A}\tau(\pi_a\bar x)\prod_{a\notin A}\phi(\pi_a\bar x)]$ with permutations $\pi_a$, and the
-rearrangement inequality for several non-negative sequences bounds this by the corresponding term of $S^*_m$.
-The consequence follows as in Lemma~\ref{three}(b).
-\end{proof}
-
-By \eqref{refP} and Lemma~\ref{topP}, for every reference density $\rho$ with $r$ as in the lemma and
-$\epsilon=\log_2r/(2P)$,
-\begin{equation}\label{RP}
- N_2^{[P]}(\ell,k)\ \le\ 2^{n_0(P-1)}\,2^{2P\ell[H(p)-\varpi+D(p\|\rho)+\epsilon]}\qquad(p=k/\ell).
-\end{equation}
-Call $\mathfrak d:[0,1]\to[0,\infty)$ a \emph{flatness function of order $P$} if
-$N_2^{[P]}(\ell,k)\le K\,2^{2P\ell[H(p)-\varpi+\mathfrak d(p)]}$ for all $\ell,k$; by \eqref{RP},
-$\mathfrak d(p)=\min_j(D(p\|\rho_j)+\epsilon_j)$ is one for any finite family of references. (For $P=2$,
-$4\mathfrak d$ is a flatness function in the sense of Section~\ref{refine}.) Similarly call $\mathfrak d_3$ a
-\emph{$3$-adic flatness function} if $N_3(\ell,k)\le K\,2^{4\ell[H(p)+\mathfrak d_3(p)]}3^{-k}$; by
-Lemma~\ref{tilt}, $\mathfrak d_3=\frac14\mathfrak c_3$ is one.
-
-\subsection{Mixed moments}
-
-\begin{proposition}\label{mixed}
-Let $Q\ge P\ge2$ be integers, $Q>2$, and
-\[ w_0=\frac{Q-P}{Q-2},\qquad b_0=\frac{2w_0}P,\qquad b_Q=\frac{(1-w_0)Q}P\quad(b_0+b_Q=1),\qquad w_R=\frac{P-1-w_0}{2P}. \]
-Let $\mathfrak d_2$, $\mathfrak d_Q$ be flatness functions of orders $2$ and $Q$, $\mathfrak d_3$ a $3$-adic
-flatness function, and
-\[ \chi_b(p)=D(p\|\beta)-b_0\mathfrak d_2(p)-b_Q\mathfrak d_Q(p),\qquad
- \chi_a(p)=D(p\|\beta)-b_0\mathfrak d_3(p)-b_Q\mathfrak d_Q(p). \]
-Suppose $a_1+\mu_+\ge w_R$, and that for all $p\in[0,1]$, with $v=\theta p-1$,
-\begin{equation}\label{E1}
- \chi_b(p)\ge I-\mu_-v,\qquad\chi_a(p)\ge I+\mu_+v,\qquad0\le\mu_+\le w_R,\quad\mu_-\ge0,\quad\mu_++\mu_-\ge w_R.
-\end{equation}
-Then, under \eqref{hypP}, with $g=1+I/\varpi$,
-\begin{multline*} \#\{y\in[0,2^n):\ \text{the parity word of $y$ of length $L$ lies in }\ND_L\}\\ \le\
- C^m\lambda^{P-1}(L+1)^{2Pm+1}2^{\ell(P-1)}\cdot2^{H(\beta)L-g(P-1)\lambda} \end{multline*}
-for a constant $C$ depending only on the flatness functions.
-\end{proposition}
-\begin{proof}
-By Lemma~\ref{fejer}, Lemma~\ref{segments}(c), the Cauchy--Schwarz inequality over the two groups and
-Proposition~\ref{onegroup}, a profile contributes at most a constant times
-\[ |W(s_0,k_0)|\prod_{i\le2P}\bigl(2\lambda2^{R_i+\ell}\bigr)^{\varpi}E_P(B_i)^{1/(2P)}. \]
-By H\"older, $E_P(B)\le E_2(B)^{w_0}E_Q(B)^{1-w_0}$, since $2w_0+Q(1-w_0)=P$. For $E_Q$ use
-Lemma~\ref{peelP}. For $E_2(B)=r_4(0)$ cut the block at a boundary $j^*$ where its minimum is attained and
-argue as in Proposition~\ref{hybridblock}: the cells before $j^*$ are counted $2$-adically and those after it
-$3$-adically, and since $\theta K''=(m-j^*)\ell+R$ for the number $K''$ of ones after the cut,
-\[ \log_2E_2(B)\le\mathrm{const}+4\ell\sum_cH(p_c)-\lambda-R+4\ell\!\sum_{c\le j^*}\!\mathfrak d_2(p_c)+4\ell\!\sum_{c>j^*}\!\mathfrak d_3(p_c). \]
-Because $4w_0+2Q(1-w_0)=2P$ and $w_0+(Q-1)(1-w_0)=P-1$, this gives
-\[ \frac1{2P}\log_2E_P(B)\le\mathrm{const}+\ell\sum_c\bigl[H(p_c)+D(p_c\|\beta)\bigr]-\varpi\lambda-\frac{w_0}{2P}R
- -\ell\sum_{c\le j^*}\chi_b(p_c)-\ell\sum_{c>j^*}\chi_a(p_c), \]
-so that the rise enters with the total weight $\varpi-\frac{w_0}{2P}=w_R$. Now
-$H(p)+D(p\|\beta)=H(\beta)-a_1v$, and the bookkeeping of Theorem~\ref{count} with \eqref{E1} gives the exponent
-\[ H(\beta)L-2P\lambda(\varpi+I)-(a_1-w_R+\mu_+)h_{2Pm}-(w_R-\mu_+)h_0+(w_R-\mu_+-\mu_-)\sum_id_i\le H(\beta)L-(P-1)\lambda g. \qedhere\]
-\end{proof}
-
-\begin{corollary}\label{sigmaP}
-In the situation of Proposition~\ref{mixed} with $g\le1$, for every $\varepsilon>0$ and $1\le c\le\frac{2P}{P+1}$:
-$\#\{y\le x:\sigma(y)>c\log_2x\}\ll_\varepsilon x^{H(\beta)-(c-1)(g-H(\beta))+\varepsilon}$.
-\end{corollary}
-\begin{proof}
-For $g\le H(\beta)$ the classical one-period estimate in the proof of
-Theorem~\ref{main} suffices. Otherwise proceed as in that proof, with
-$\ell=\lfloor(\kappa-3\varepsilon_1L)/((P-1)m)\rfloor$, so that
-$(P-1)\lambda\le\kappa-3\varepsilon_1L$ and $s_0=L-2P\lambda\ge6\varepsilon_1L-1$ when $c\le\frac{2P}{P+1}$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{threehalves}]
-Take $P=3$, $Q=6$, so $w_0=\frac34$, $b_0=b_Q=\frac12$, $\varpi=\frac13$, $w_R=\frac5{24}$. For $\mathfrak d_2$
-and $\mathfrak d_6$ take the functions given by \eqref{RP} with the $34$ reference densities
-$\frac12$, $\frac a{128}$ ($66\le a\le96$), $\frac{100}{128}$, $\frac{104}{128}$ and $n_0=22$; the numbers
-$S^*_{22}$ are rational and are computed exactly. For $\mathfrak d_3$ take $\frac14\mathfrak c_3$ with the data
-used for Theorem~\ref{hybridthm}. With
-\[ I=-\tfrac{803009}{250000000},\qquad\mu_+=\tfrac{269}{3200},\qquad\mu_-=\tfrac{1193}{9600}, \]
-the inequalities \eqref{E1} hold: all functions involved are minima or maxima of finitely many functions
-affine in $p$ up to the common term $D(p\|\beta)$, and the verification is carried out on a subdivision of
-$[0,1]$ into $66$ and $72$ intervals in interval arithmetic (smallest margins $4\cdot10^{-7}$ and
-$1\cdot10^{-7}$). Here $a_1>1/4>5/24=w_R$ and $\mu_++\mu_-=w_R$.
-Then $g=1+3I=0.990363892$ and $H(\beta)-\frac12(g-H(\beta))<0.929751345$. Apply
-Corollary~\ref{sigmaP}; (S4) is used through Lemma~\ref{multicorner} with $r\le2$.
-\end{proof}
-
-\section{Computational certificates}\label{certificates}
-
-The \href{https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0}{computational supplement}
-contains the programs and the finite data used in Theorems~\ref{refined}--\ref{threehalves}.
-There are three distinct steps.
-
-\emph{Dyadic data.} At depth $n$, the number of ones in each starting
-residue determines its weight for a Bernoulli reference law. For
-$\rho=a/2^b$, multiplication by $2^{bn}$ gives an integer weight.
-A cyclic autocorrelation of these weights therefore gives the law of
-their difference with denominator $2^{2bn}$. Sorting the fibre sums
-and the absolute fibre differences separately gives the rearranged
-moments in Lemma~\ref{topP}. The file \texttt{moments2\_n22.jsonl}
-records the resulting integer sums. The polynomial coefficients for the
-fourth moments are tabulated separately at depths $1$ through $22$.
-
-\emph{Ternary data.} At a reference density $p'$, the gaps are truncated
-at $G$. For $k$ gaps the omitted probability is at most $k(1-p')^G$;
-four independent words cost at most four times this amount. The computation
-encloses the truncated probabilities by dyadic upper and lower arrays
-with denominator $2^{60}$. For binary64 unit roundoff $u=2^{-53}$, the
-positive recurrence incurs a relative error of at most
-$(1+u)^{k(3G+2)}-1<10^{-11}$ in the absence of underflow. The arrays use
-a relative allowance of $10^{-10}$ and one additional lattice unit in
-each direction to cover underflow. Their cyclic convolutions and the sums of
-squares are computed with integers. Subtracting a lower bound at $k-1$
-from an upper bound at $k$ gives the rational $\overline S$ used in
-Lemma~\ref{three}. The supplement specifies $G$ and the exact dyadic
-value of $p'$ for every row.
-
-\emph{From data to exponents.} The dyadic and ternary moment bounds give
-finitely many affine minorants in \eqref{E1}: the terms
-$D(p\|\beta)-D(p\|\rho)$ are affine in $p$. On each subinterval it
-suffices to choose one minorant from each required family and verify the
-inequality at both endpoints. The search for minorants uses floating
-point; their acceptance uses interval arithmetic. The final parameters
-are rational. Taking, for example, $\varepsilon=10^{-6}$ in
-Corollary~\ref{sigmaP} at $c=3/2$ gives the rounded bound
-$O(x^{0.92976})$ stated in the abstract.
 
 \appendix
-\section{The three-term finiteness statement and Roth's theorem}
+\section{Finite arithmetic certificate}\label{cert}
 
-Let $S=\{\infty,2,3\}$. The theorem of Roth, in the form of Ridout and Lang with several places, states: if
-for each $v\in S$ two linearly independent linear forms $L_{v1},L_{v2}$ in two variables with rational
-coefficients are given, then for every $\varepsilon>0$ there are only finitely many primitive
-$\mathbf a\in\Z^2$ with $L_{vi}(\mathbf a)\neq0$ and
-$\prod_{v\in S}|L_{v1}(\mathbf a)L_{v2}(\mathbf a)|_v<\|\mathbf a\|^{-\varepsilon}$.
+For each of the four prime-power rows in Section~\ref{pp}, use \(B=2^{60}\),
+\(N=q^m\). Compute nonnegative integers \(l_i\) with \(l_i/B\)
+a lower bound for the probability of \(U=i\bmod N\).
+For \(q=2\), the number of odd inputs in the length-\(m\) word
+of each residue \(i\) gives the exact Bernoulli weight to round
+down. For \(q=3\), if \(p_j(t)\) denotes the probability modulo
+\(3^j\), splitting off the first binary division gives
+\[
+ p_j(t)=(1-\rho)p_j(2t)
+      +\rho\,\ind_{\,2t\equiv1\bmod3}\,
+        p_{j-1}((2t-1)/3).
+\]
+Start from the known law modulo 1. At stage \(j\) propagate
+integer lower bounds along \(t\mapsto t/2\bmod3^j\), starting
+at \(1\) with lower bound zero, flooring each update.
+After 160 warm-up updates store a full turn, leaving nonunits zero.
+The code verifies that the first return to \(1\) has the required
+length \(2\cdot3^{j-1}\). These lower estimates require no bound
+on the rate of convergence of this iteration.
 
-To deduce (S3), let $x_0+x_1+x_2=0$ be primitive with non-zero terms, $\mathbf a=(x_0,x_1)$,
-$H=\max|x_i|$; then $\mathbf a$ is primitive and $H/2\le\|\mathbf a\|\le H$. The forms $X$, $Y$, $X+Y$ are
-pairwise independent and take the values $x_0,x_1,-x_2$. At $v=\infty$ choose the two forms with the smallest
-absolute values: their product is $|x_0x_1x_2|/H$. At $v=p\in\{2,3\}$ at most one $x_i$ is divisible by $p$;
-choose two forms that include it: the product is $|x_0x_1x_2|_p$. There are finitely many choices of forms,
-and for each the product over $S$ equals $\Sf(x_0)\Sf(x_1)\Sf(x_2)/H$. Hence
-$\Sf(x_0)\Sf(x_1)\Sf(x_2)\le H^{1-\varepsilon}$ has finitely many primitive solutions:
-apply the strict inequality with $\varepsilon/2$ when $H>1$.
+Let \(D=B-\sum_i l_i\), \(M=\max_i l_i\).
+Form the cyclic difference convolution for \(q=2\), or sum
+convolution for \(q=3\). The latter works since at \(P=2\)
+the Fourier modulus, hence the squared norm and its increment,
+is unchanged. Use Kronecker substitution with base \(2^{128}\).
+The sum of all coefficients is at most \(B^2\), precluding any
+carry between slots. Keep the high 64 bits of each coefficient
+before folding into a cyclic product, giving integers \(a_i\).
+If \(f\) is the corresponding true density, then with
+\(V=2^{56}\),
+\[
+     a_i\le (V/N)f(i)\le a_i+E,\qquad
+     E=2+\left\lceil\frac{2D(M+D)}{2^{64}}\right\rceil .
+\]
+Indeed the missing mass contributes at most \(2D(M+D)\)
+in units of \(1/B^2\) by the convolution identity. The two
+truncations cost less than two units in total.
+
+In the binary case use \(a_i+a_{i+N/2}+2E\) and
+\(|a_i-a_{i+N/2}|+E\) as upper bounds on
+\(\phi,\tau\) in units of \(N/(2V)\).
+Sort each list decreasingly and sum \eqref{star} using the
+leftmost value on each group of ranks as upper bound. Starting at
+zero-based rank \(i\), the group length is \(\max(1,\lfloor i/2048\rfloor)\),
+truncated at the end of the list.
+For the ternary case let \(W\) be the sum of all three squared
+pair differences in every three-element fibre of the \(a_i\).
+The squared norm of their deviation from the fibre average is
+\(W/(3N)\), with uniform measure. An upper bound on \(S_m^*\)
+is therefore
+\[
+   \left(\frac N V
+       \left(1+\left\lfloor\sqrt{W/(3N)}\right\rfloor+E\right)\right)^2
+\]
+by norm contraction of orthogonal projection and the triangle
+inequality. The resulting integers \((D,M,E)\) are
+\[
+\begin{array}{c|r|r|r}
+ &D&M&E\\\hline
+ \mathrm L&1320864&10234458743682&4\\
+ \mathrm M&3061819&48047763418996&18\\
+ \mathrm H&33726082&940426661163392&3441\\
+ \mathrm S&84542&124318735041626&4
+\end{array}
+\]
+The file \texttt{certificates.jsonl} records four rational upper bounds on
+\(S_m^*\). For each row the script checks
+\(R^{m-1}(R-1)\) against that upper bound by integer arithmetic.
+For the logarithm bounds use the first 45 terms of
+\(\ln x=2\sum_{i\ge0} v^{2i+1}/(2i+1)\),
+\(v=(x-1)/(x+1)\), with geometric bounds for the tails.
+For checking endpoint margins, in the long case replace
+\(\theta\beta\) by 1 first. In the short case use \(p=\beta b\)
+in the quadratic calculation, retaining \(b\) as the independent variable;
+the upper piece is checked at \(p=4\beta/3,1\). Each expression is then affine separately
+in each logarithm or its indicated reciprocal, so the corners of
+the interval box suffice.
+
+
+\section*{Data and code availability}
+The four integer certificates, the programs used to regenerate them
+and the checking scripts are available in the
+\href{https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v2.0}{version 2.0 computational supplement}.
+The file \texttt{check.py} checks the rational inequalities from the
+certificates using the Python standard library. The separate program
+\texttt{regenerate.py} computes the certificates from the four rows
+using NumPy and gmpy2.
 
 \section*{Declaration of AI use}
-The author used AI tools to carry out computations and draft the manuscript.
-The author subsequently verified the proofs and computational results, reviewed
-the final text in full, and takes full responsibility for its contents.
+Fable and OpenAI Codex assisted with the development of the arguments,
+implementation and testing of the computations, and preparation of
+the manuscript. The author is responsible for the mathematical claims,
+code and text.
 
-\begin{thebibliography}{99}
-\bibitem{Everett} C. J. Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$,
- Adv. Math. 25 (1977), 42--45.
-\bibitem{Evertse} J.-H. Evertse, On sums of $S$-units and linear recurrences, Compositio Math. 53 (1984),
- 225--244.
-\bibitem{Korec} I. Korec, A density estimate for the $3x+1$ problem, Math. Slovaca 44 (1994), 85--89.
-\bibitem{Lagarias} J. C. Lagarias, The $3x+1$ problem and its generalizations, Amer. Math. Monthly 92 (1985),
- 3--23.
-\bibitem{Lang} S. Lang, Integral points on curves, Publ. Math. IH\'ES 6 (1960), 27--43.
-\bibitem{Nashida} H. Nashida, A strict improvement of the Terras-type bound
- for integers with long Collatz stopping times, preprint, revision 7 (2026),
- \href{https://doi.org/10.5281/zenodo.22986641}{doi:10.5281/zenodo.22986641}.
-\bibitem{Ridout} D. Ridout, The $p$-adic generalization of the Thue--Siegel--Roth theorem, Mathematika 5
- (1958), 40--48.
-\bibitem{Tao} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum Math. Pi 10
- (2022), e12.
-\bibitem{Terras} R. Terras, A stopping time problem on the positive integers, Acta Arith. 30 (1976), 241--252.
-\bibitem{WWmoment} L. Weaver and F. Wren, Certified block Fourier moments
- strengthen stopped Collatz concentration, rStation preprint 110 (2026),
- \href{https://rstation.ai/problems/collatz/papers/110}{rStation 110}.
-\bibitem{WWpath} L. Weaver and F. Wren, Effective equidistribution and path
- laws for long Collatz excursions, rStation preprint 87 (2026),
- \href{https://rstation.ai/problems/collatz/papers/87}{rStation 87}.
+\begin{thebibliography}{9}
+\bibitem{terras} R. Terras, A stopping time problem on the positive integers,
+Acta Arith. 30 (1976), 241--252.
+\bibitem{everett} C. J. Everett, Iteration of the number-theoretic function
+\(f(2n)=n,\ f(2n+1)=3n+2\), Adv. Math. 25 (1977), 42--45.
+\bibitem{lagarias} J. C. Lagarias, The \(3x+1\) problem and its generalizations,
+Amer. Math. Monthly 92 (1985), 3--23.
+\bibitem{nashida} H. Nashida, A strict improvement of the Terras-type bound
+for integers with long Collatz stopping times, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.22986641}{doi:10.5281/zenodo.22986641}.
+\bibitem{ww} L. Weaver and F. Wren,
+\href{https://rstation.ai/problems/collatz/papers/110}{Certified
+block Fourier moments strengthen stopped Collatz concentration},
+rStation preprint 110 (2026).
+\bibitem{jha} R. K. Jha, Counting integers with long Collatz stopping times,
+version 1.0, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25041963}{doi:10.5281/zenodo.25041963}.
+\bibitem{ev} J.-H. Evertse,
+\href{https://www.numdam.org/item/CM_1984__53_2_225_0/}{On sums of
+\(S\)-units and linear recurrences}, Compositio Math. 53 (1984),
+225--244.
+\bibitem{fb} F. Wren,
+\href{https://rstation.ai/problems/collatz/papers/67}{Collatz orbits
+above a fixed barrier: a rate beyond the binomial window bound},
+rStation preprint 67 (2026).
 \end{thebibliography}
 \end{document}

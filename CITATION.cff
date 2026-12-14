@@ -5,10 +5,10 @@ title: "Counting integers with long Collatz stopping times — computational sup
 authors:
   - family-names: Jha
     given-names: Rohit Kumar
-version: "1.0"
-date-released: 2026-12-10
+version: "2.0"
+date-released: 2026-12-14
 repository-code: "https://github.com/rohitkrjha/collatz-stopping-time-exponent"
-url: "https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0"
+url: "https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v2.0"
 license: Apache-2.0
 preferred-citation:
   type: unpublished
@@ -17,5 +17,5 @@ preferred-citation:
       given-names: Rohit Kumar
   title: "Counting integers with long Collatz stopping times"
   year: 2026
-  version: "1.0"
-  url: "https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v1.0"
+  version: "2.0"
+  url: "https://github.com/rohitkrjha/collatz-stopping-time-exponent/releases/tag/v2.0"

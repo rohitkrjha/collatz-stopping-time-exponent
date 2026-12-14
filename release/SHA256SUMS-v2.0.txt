@@ -1,0 +1,3 @@
+06d06c365849273ddd423f1f2bcdf4d62b124f42d87a4dc1bed7c3bbf8be24f6  collatz-stopping-times-v2.0.pdf
+2ccb8cf1135c85f3d86f33fe44af290c08c38e94c0013c11685010f95e3d817a  collatz-stopping-times-v2.0-manuscript-source.zip
+c9e4bf56cd9c9d73c01e81c8bd800dba0b0c100c157bc48cf03286ef6450a1ef  collatz-stopping-times-v2.0-supplement.zip
